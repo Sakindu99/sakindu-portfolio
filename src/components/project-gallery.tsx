@@ -1,0 +1,40 @@
+'use client';
+
+import { useEffect, useRef, useState } from 'react';
+import { projects, type Project, type ProjectCategory } from '@/content/portfolio';
+import { ProjectVisual, SmallIcon } from './illustrations';
+
+const filters = ['Selected', 'All projects', 'Enterprise', 'AI & Research', 'Data & BI', 'Full Stack', 'IoT'] as const;
+type Filter = typeof filters[number];
+
+export function ProjectGallery() {
+  const [filter, setFilter] = useState<Filter>('Selected');
+  const [selected, setSelected] = useState<Project | null>(null);
+  const dialog = useRef<HTMLDialogElement>(null);
+  const opener = useRef<HTMLButtonElement | null>(null);
+  const visible = projects.filter(p => filter === 'Selected' ? p.featured : filter === 'All projects' || p.categories.includes(filter as ProjectCategory));
+
+  useEffect(() => {
+    if (!selected || !dialog.current) return;
+    dialog.current.showModal();
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => { document.body.style.overflow = previousOverflow; };
+  }, [selected]);
+
+  function close() { dialog.current?.close(); }
+  function afterClose() { setSelected(null); requestAnimationFrame(() => opener.current?.focus()); }
+
+  return <>
+    <div className="project-controls"><div className="filters" role="group" aria-label="Filter projects">{filters.map(item => <button type="button" key={item} aria-pressed={filter === item} onClick={() => setFilter(item)}>{item}</button>)}</div><p className="project-count" role="status" aria-live="polite">{visible.length} of {projects.length} projects</p></div>
+    <div className="project-grid">
+      {visible.map(project => <article key={project.id} className="project-card">
+        <button className="project-art-button" type="button" aria-label={`Explore ${project.eyebrow.split(' · ')[0]}`} onClick={e => { opener.current = e.currentTarget; setSelected(project); }} tabIndex={-1}><ProjectVisual kind={project.visual}/><span className="art-open"><SmallIcon name="plus"/></span></button>
+        <div className="project-copy"><p className="eyebrow">{project.eyebrow}</p><h3>{project.title}</h3><p>{project.description}</p><ul className="tags" aria-label="Technologies">{project.tags.map(tag=><li key={tag}>{tag}</li>)}</ul><div className="project-card-bottom"><span>{project.status}</span><button className="text-link" type="button" aria-label={`Read case study: ${project.eyebrow.split(' · ')[0]}`} onClick={e => { opener.current = e.currentTarget; setSelected(project); }}>Case study <SmallIcon name="plus"/></button></div></div>
+      </article>)}
+    </div>
+    <dialog ref={dialog} className="case-dialog" aria-labelledby="case-title" onClose={afterClose} onClick={e => { if (e.target === e.currentTarget) close(); }}>
+      {selected && <div className="case-dialog-inner"><button autoFocus className="dialog-close" type="button" aria-label="Close case study" onClick={close}><SmallIcon name="close"/></button><p className="eyebrow">{selected.eyebrow}</p><h2 id="case-title">{selected.title}</h2><span className="status-label">{selected.status}</span><ProjectVisual kind={selected.visual}/><span className="illustration-caption">Conceptual illustration</span><div className="case-sections">{[['The problem', selected.problem],['The approach',selected.approach],['The outcome',selected.outcome]].map(([title,body])=><section key={title}><h3>{title}</h3><p>{body}</p></section>)}</div>{selected.note && <p className="case-note">{selected.note}</p>}<ul className="tags">{selected.tags.map(tag=><li key={tag}>{tag}</li>)}</ul>{selected.repo && <a className="button button-dark" href={selected.repo} target="_blank" rel="noopener noreferrer"><SmallIcon name="github"/> View source on GitHub</a>}</div>}
+    </dialog>
+  </>;
+}

@@ -1,0 +1,49 @@
+# Dependencies and generated output
+node_modules/
+.next/
+out/
+dist/
+build/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+
+# Environment files and local authentication
+.env*
+!.env.example
+.npmrc
+.netrc
+.git-credentials
+.aws/
+.ssh/
+.azure/
+credentials.json
+credentials.*.json
+service-account*.json
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+
+# Hosting, editor, and local agent state
+.vercel/
+.openai/
+.sites-local/
+.codex/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Test output, logs, archives, and temporary files
+.qa/
+playwright-report/
+test-results/
+*.log
+*.tgz
+*.tar.gz
+*.zip
+*.bak
+*.tmp
