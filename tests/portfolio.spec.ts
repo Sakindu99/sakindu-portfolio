@@ -51,13 +51,13 @@ for (const [label, width, height] of [['desktop',1440,1000],['tablet',768,1024],
 test('all project filters and native dialog keyboard behavior', async ({ page }) => {
   await page.setViewportSize({width:1440,height:1000});
   await page.goto('/');
-  const filters: [string,number][] = [['Selected',6],['All projects',11],['Enterprise',3],['AI & Research',4],['Data & BI',4],['Full Stack',3],['IoT',1]];
+  const filters: [string,number][] = [['Selected',6],['All projects',12],['Enterprise',3],['AI & Research',4],['Data & BI',4],['Full Stack',4],['IoT',1]];
   for (const [label,count] of filters) {
     const button = page.getByRole('button',{name:label,exact:true});
     await button.click();
     await expect(button).toHaveAttribute('aria-pressed','true');
     await expect(page.locator('.project-card')).toHaveCount(count);
-    await expect(page.getByRole('status')).toContainText(`${count} of 11 projects`);
+    await expect(page.getByRole('status')).toContainText(`${count} of 12 projects`);
   }
   const opener = page.getByRole('button',{name:'Read case study: SMART MOTOR MONITORING'});
   await opener.click();
@@ -75,6 +75,27 @@ test('all project filters and native dialog keyboard behavior', async ({ page })
   await page.getByRole('button',{name:'Read case study: DIET PLAN AI AGENT'}).click();
   await expect(dialog.getByRole('link',{name:'View source on GitHub'})).toHaveAttribute('href','https://github.com/Sakindu99/Diet-Plan-AI-Agent');
   await page.getByRole('button',{name:'Close case study'}).click();
+  await expect(dialog).not.toBeVisible();
+  for (const [project,repo] of [
+    ['TRUSTRAG','https://github.com/Sakindu99/TrustRAG'],
+    ['GLOBAL AQI','https://github.com/Sakindu99/Global-Air-Pollution-Prediction-Model'],
+  ]) {
+    await page.getByRole('button',{name:`Read case study: ${project}`,exact:true}).click();
+    const source = dialog.getByRole('link',{name:'View source on GitHub'});
+    await expect(source).toHaveAttribute('href',repo);
+    await expect(source).toHaveAttribute('target','_blank');
+    await expect(source).toHaveAttribute('rel','noopener noreferrer');
+    await page.keyboard.press('Escape');
+  }
+  await expect(page.locator('#research').getByRole('link',{name:'View TrustRAG on GitHub'})).toHaveAttribute('href','https://github.com/Sakindu99/TrustRAG');
+  await page.getByRole('button',{name:'Full Stack',exact:true}).click();
+  await page.getByRole('button',{name:'Read case study: LUMINALEARN',exact:true}).click();
+  await expect(dialog.getByRole('heading',{name:'Unifying physical and online tuition.'})).toBeVisible();
+  await expect(dialog.locator('.tags li')).toHaveText(['MongoDB','Express.js','React','Node.js']);
+  await expect(dialog.locator('.case-note')).toContainText('four-member Group F team');
+  await expect(dialog.locator('.case-note')).toContainText('Online card checkout is simulated');
+  await expect(dialog.getByRole('link')).toHaveCount(0);
+  await page.keyboard.press('Escape');
   await expect(dialog).not.toBeVisible();
 });
 

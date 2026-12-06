@@ -23,7 +23,7 @@ export const profile = {
 };
 
 export type ProjectCategory = 'Enterprise' | 'AI & Research' | 'Data & BI' | 'Full Stack' | 'IoT';
-export type VisualKind = 'research' | 'oracle' | 'automation' | 'diet' | 'air' | 'learning' | 'warehouse' | 'motor' | 'vision' | 'folder';
+export type VisualKind = 'research' | 'oracle' | 'automation' | 'diet' | 'air' | 'learning' | 'institute' | 'warehouse' | 'motor' | 'vision' | 'folder';
 export interface Project {
   id: string;
   title: string;
@@ -50,6 +50,7 @@ export const projects: Project[] = [
     approach: 'Investigated span-level BIO tagging with a ModernBERT-based method, Platt scaling, and split conformal prediction. Selective decisions allow the method to flag, pass, or abstain on text.',
     outcome: 'The paper “Span-Level Hallucination Detection with Conformal Coverage Guarantees for Retrieval-Augmented Generation” was accepted for the 8th IEEE International Conference on Advancements in Computing (ICAC 2026).',
     note: 'Status as of 3 December 2026. Presentation, proceedings publication, and IEEE Xplore indexing are not yet confirmed. Final results and a public paper link will be added after approval.',
+    repo: 'https://github.com/Sakindu99/TrustRAG',
   },
   {
     id: 'oracle', title: 'Connecting enterprise workflows.', eyebrow: 'APERIONTECH · ENTERPRISE SYSTEMS',
@@ -87,6 +88,7 @@ export const projects: Project[] = [
     approach: 'Prepared data, engineered features, evaluated a Random Forest model for PM2.5 prediction, and built a Streamlit interface for visual analysis.',
     outcome: 'An interactive exploration and prediction dashboard using data covering 174+ countries.',
     note: 'Model scores and a public demo link are awaiting verification. This is a project showcase, not a live air-quality monitoring service.',
+    repo: 'https://github.com/Sakindu99/Global-Air-Pollution-Prediction-Model',
   },
   {
     id: 'edubridge', title: 'Learning is better together.', eyebrow: 'EDUBRIDGE · SOFTWARE DEVELOPMENT',
@@ -95,6 +97,16 @@ export const projects: Project[] = [
     problem: 'Learners need a way to share progress, track completed tutorials, and interact around newly learned skills.',
     approach: 'Worked on creating, editing, and deleting learning progress updates and on likes, comments, and notifications. Used REST APIs with controllers, services, DTOs, database integration, and security.',
     outcome: 'A full-stack learning project demonstrating connected application layers and social learning workflows.',
+  },
+  {
+    id: 'luminalearn', title: 'Unifying physical and online tuition.', eyebrow: 'LUMINALEARN · MERN FULL STACK',
+    description: 'A tuition and institute management platform connecting QR attendance, fee payments, parent SMS alerts, and online learning.',
+    categories: ['Full Stack'], status: 'Academic team project · Peradeniya', tags: ['MongoDB', 'Express.js', 'React', 'Node.js'], featured: false, visual: 'institute',
+    problem: 'Tuition institutes need to coordinate physical classroom operations and online learning while keeping administrators, teachers, counter staff, students, and parents informed.',
+    approach: 'Co-developed a MERN platform using React and Tailwind CSS, Node.js and Express APIs, and MongoDB. Connected five role-based dashboards with QR attendance and digital student IDs, counter payment records, SMS notifications, live classrooms, quizzes, and learning materials.',
+    outcome: 'An academic application bringing institute administration and learning workflows into one platform, with parent oversight, student progress tracking, early-warning indicators, and a Gemini-powered assistant.',
+    note: 'Developed by a four-member Group F team for CSC3213: Project in Computer Science I at the University of Peradeniya. Online card checkout is simulated, with SMS OTP verification. A production payment gateway or live deployment is not claimed.',
+    repo: '',
   },
   {
     id: 'healthcare-bi', title: 'From operational data to insight.', eyebrow: 'HEALTHCARE DATA WAREHOUSE · ACADEMIC BI',
@@ -180,6 +192,7 @@ export const research = {
   conference: '8th IEEE International Conference on Advancements in Computing',
   status: 'Accepted · IEEE ICAC 2026',
   paperUrl: '',
+  repoUrl: 'https://github.com/Sakindu99/TrustRAG',
   description: 'When an AI answer sounds convincing, is every part supported? My research investigates that question at the text-span level—connecting hallucination detection with calibrated uncertainty and selective decisions.',
   methods: ['ModernBERT & BIO tagging', 'Platt scaling', 'Split conformal prediction', 'Flag · Pass · Abstain'],
   evaluation: 'Evaluation examines span-level detection, calibration, and the tradeoff between coverage and abstention. Current challenges include distribution shift and calibration transfer across domains.',
@@ -224,7 +237,7 @@ export const education: EducationEntry[] = [
 export const skills = [
   { title: 'Enterprise & integration', context: 'Professional experience', items: ['Oracle Fusion ERP/HCM', 'BI Publisher', 'OTBI', 'OIC', 'ESS', 'SQL Data Models', 'RTF layouts', 'LOVs', 'REST / SOAP', 'XML / JSON / XSLT', 'Stage File', 'Database adapters', 'Fault handling'] },
   { title: 'Data, BI & automation', context: 'Professional & academic work', items: ['Python', 'Power BI', 'Power Query', 'Excel', 'Power Apps', 'Power Automate', 'VBA', 'SQL Server', 'SSIS', 'SSAS', 'ETL', 'Dimensional modelling'] },
-  { title: 'Software development', context: 'Project experience', items: ['JavaScript', 'React', 'HTML / CSS', 'Tailwind CSS', 'Java', 'Spring Boot', 'FastAPI', 'Node.js', 'JWT', 'SQL', 'C++', 'R'] },
+  { title: 'Software development', context: 'Project experience', items: ['JavaScript', 'React', 'HTML / CSS', 'Tailwind CSS', 'Java', 'Spring Boot', 'FastAPI', 'Node.js', 'Express.js', 'JWT', 'SQL', 'C++', 'R'] },
   { title: 'Machine learning & AI', context: 'Academic work & research', items: ['pandas', 'NumPy', 'scikit-learn', 'Streamlit', 'OpenCV', 'Predictive analytics', 'Model evaluation', 'NLP / RAG', 'Calibration', 'Conformal prediction'] },
   { title: 'Databases & connected devices', context: 'Project experience', items: ['Oracle Database', 'MySQL', 'MongoDB', 'Firebase', 'ESP32', 'Arduino IDE', 'Sensor integration'] },
   { title: 'Tools & wider exploration', context: 'Tools, platform exposure & interests', items: ['Git / GitHub', 'VS Code', 'Visual Studio', 'SSMS', 'RStudio', 'AWS · exposure', 'Azure · exposure', 'Post-quantum cryptography', 'Agentic AI', 'Edge AI'] },

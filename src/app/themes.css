@@ -76,6 +76,7 @@
   [data-theme='dark'] .visual-diet { background: #303725; color: #c6cfb2; }
   [data-theme='dark'] .visual-air { background: #26383b; color: #c0d6d4; }
   [data-theme='dark'] .visual-learning { background: #322f40; }
+  [data-theme='dark'] .visual-institute { background: #293a36; --institute-surface: #202c29; --institute-ink: #c6ddd2; --institute-line: #526c60; --institute-accent: #a1bd9e; }
   [data-theme='dark'] .visual-warehouse { background: #2b3933; }
   [data-theme='dark'] .visual-motor { background: #2e3b32; }
   [data-theme='dark'] .visual-vision { background: #3b302b; }
