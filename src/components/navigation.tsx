@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import Image from 'next/image';
 import { ThemeToggle } from './theme-toggle';
 
 const links = [{id:'about',label:'About'}, {id:'experience',label:'Experience'}, {id:'work',label:'Work'}, {id:'research',label:'Research'}, {id:'education',label:'Education'}];
@@ -24,7 +25,7 @@ export function Navigation() {
     return () => { document.removeEventListener('keydown', close); window.removeEventListener('resize', desktop); };
   }, [open]);
   return <header className="site-header"><div className="header-inner shell">
-    <a className="wordmark" href="#home" aria-label="Sakindu Nivein — back to top" onClick={() => setOpen(false)}>sn<span>.</span><span className="wordmark-caption">SAKINDU NIVEIN</span></a>
+    <a className="wordmark" href="#home" aria-label="Sakindu Nivein — back to top" onClick={() => setOpen(false)}><span className="brand-logo" aria-hidden="true"><Image className="brand-logo-light" src="/logos/sakindu-sn-light.png" alt="" width={256} height={169} priority/><Image className="brand-logo-dark" src="/logos/sakindu-sn-dark.png" alt="" width={256} height={169} priority/></span><span className="wordmark-caption">SAKINDU NIVEIN</span></a>
     <button className="menu-toggle" ref={toggle} type="button" aria-label={open ? 'Close navigation' : 'Open navigation'} aria-controls="primary-nav" aria-expanded={open} onClick={() => setOpen(!open)}><span>{open ? 'Close' : 'Menu'}</span><span className={`menu-bars ${open ? 'is-open' : ''}`}><i/><i/></span></button>
     <nav id="primary-nav" aria-label="Primary navigation" className={open ? 'primary-nav is-open' : 'primary-nav'}>
       {links.map(link => <a key={link.id} href={`#${link.id}`} aria-current={active === link.id ? 'location' : undefined} onClick={() => setOpen(false)}>{link.label}</a>)}

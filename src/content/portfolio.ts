@@ -23,7 +23,7 @@ export const profile = {
 };
 
 export type ProjectCategory = 'Enterprise' | 'AI & Research' | 'Data & BI' | 'Full Stack' | 'IoT';
-export type VisualKind = 'research' | 'oracle' | 'automation' | 'diet' | 'air' | 'learning' | 'institute' | 'warehouse' | 'motor' | 'vision' | 'folder';
+export type VisualKind = 'research' | 'oracle' | 'automation' | 'diet' | 'air' | 'institute' | 'warehouse' | 'motor' | 'vision' | 'folder';
 export interface Project {
   id: string;
   title: string;
@@ -91,14 +91,6 @@ export const projects: Project[] = [
     repo: 'https://github.com/Sakindu99/Global-Air-Pollution-Prediction-Model',
   },
   {
-    id: 'edubridge', title: 'Learning is better together.', eyebrow: 'EDUBRIDGE · SOFTWARE DEVELOPMENT',
-    description: 'A skill-sharing platform connecting learning progress, tutorials, and community interactions.',
-    categories: ['Full Stack'], status: 'Full-stack project', tags: ['React', 'Spring Boot', 'MySQL'], featured: true, visual: 'learning',
-    problem: 'Learners need a way to share progress, track completed tutorials, and interact around newly learned skills.',
-    approach: 'Worked on creating, editing, and deleting learning progress updates and on likes, comments, and notifications. Used REST APIs with controllers, services, DTOs, database integration, and security.',
-    outcome: 'A full-stack learning project demonstrating connected application layers and social learning workflows.',
-  },
-  {
     id: 'luminalearn', title: 'Unifying physical and online tuition.', eyebrow: 'LUMINALEARN · MERN FULL STACK',
     description: 'A tuition and institute management platform connecting QR attendance, fee payments, parent SMS alerts, and online learning.',
     categories: ['Full Stack'], status: 'Academic team project · Peradeniya', tags: ['MongoDB', 'Express.js', 'React', 'Node.js'], featured: false, visual: 'institute',
@@ -124,14 +116,6 @@ export const projects: Project[] = [
     problem: 'Motor monitoring involves collecting and transmitting sensor readings from a connected physical system.',
     approach: 'Worked with ESP32, L298N, ACS712, MPU6050, and DHT11 components. Troubleshot sensor noise, wiring, firmware uploads, Arduino libraries, and Firebase SSL connectivity.',
     outcome: 'Explored sensor integration and real-time telemetry between an embedded device and Firebase.',
-  },
-  {
-    id: 'smart-lms', title: 'Designing a clearer learning journey.', eyebrow: 'SMART LMS · SYSTEM DESIGN',
-    description: 'Requirements, workflows, and interface concepts for a learning management system.',
-    categories: ['Full Stack'], status: 'SRS & system-design project', tags: ['Requirements analysis', 'System design', 'UI/UX'], featured: false, visual: 'learning',
-    problem: 'A learning management platform requires clearly defined user needs and connected learning workflows.',
-    approach: 'Developed requirements analysis, learning management workflows, system-design concepts, and UI/UX considerations.',
-    outcome: 'A software requirements and system-design project. A launched or production application is not claimed.',
   },
   {
     id: 'vision', title: 'Finding structure in an image.', eyebrow: 'COMPUTER VISION · EXPERIMENTS',

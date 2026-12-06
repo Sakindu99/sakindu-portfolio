@@ -51,13 +51,13 @@ for (const [label, width, height] of [['desktop',1440,1000],['tablet',768,1024],
 test('all project filters and native dialog keyboard behavior', async ({ page }) => {
   await page.setViewportSize({width:1440,height:1000});
   await page.goto('/');
-  const filters: [string,number][] = [['Selected',6],['All projects',12],['Enterprise',3],['AI & Research',4],['Data & BI',4],['Full Stack',4],['IoT',1]];
+  const filters: [string,number][] = [['Selected',5],['All projects',10],['Enterprise',3],['AI & Research',4],['Data & BI',4],['Full Stack',2],['IoT',1]];
   for (const [label,count] of filters) {
     const button = page.getByRole('button',{name:label,exact:true});
     await button.click();
     await expect(button).toHaveAttribute('aria-pressed','true');
     await expect(page.locator('.project-card')).toHaveCount(count);
-    await expect(page.getByRole('status')).toContainText(`${count} of 12 projects`);
+    await expect(page.getByRole('status')).toContainText(`${count} of 10 projects`);
   }
   const opener = page.getByRole('button',{name:'Read case study: SMART MOTOR MONITORING'});
   await opener.click();

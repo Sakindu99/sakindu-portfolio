@@ -43,6 +43,8 @@
   [data-theme='dark'] .theme-icon-sun { display: block; }
   [data-theme='dark'] ::selection { background: #714352; color: #fff5ef; }
   [data-theme='dark'] .site-header { background: rgb(24 28 34 / .96); }
+  [data-theme='dark'] .brand-logo-light { display: none; }
+  [data-theme='dark'] .brand-logo-dark { display: block; }
   [data-theme='dark'] .primary-nav .nav-contact { border-color: #69717a; }
   [data-theme='dark'] .button-quiet:hover,
   [data-theme='dark'] .filters button:hover { background: #30363e; }
@@ -75,7 +77,6 @@
   [data-theme='dark'] .visual-automation { background: #3c2b38; }
   [data-theme='dark'] .visual-diet { background: #303725; color: #c6cfb2; }
   [data-theme='dark'] .visual-air { background: #26383b; color: #c0d6d4; }
-  [data-theme='dark'] .visual-learning { background: #322f40; }
   [data-theme='dark'] .visual-institute { background: #293a36; --institute-surface: #202c29; --institute-ink: #c6ddd2; --institute-line: #526c60; --institute-accent: #a1bd9e; }
   [data-theme='dark'] .visual-warehouse { background: #2b3933; }
   [data-theme='dark'] .visual-motor { background: #2e3b32; }
@@ -94,7 +95,6 @@
   [data-theme='dark'] .visual-air [fill='#c1d0cf'] { fill: #48676b; }
   [data-theme='dark'] .visual-air [stroke='#436c70'] { stroke: #9bc4c6; }
   [data-theme='dark'] .visual-air [fill='#436c70'] { fill: #b5d5d0; }
-  [data-theme='dark'] .visual-learning [fill='#f8f5f1'] { fill: #d2cddf; }
   [data-theme='dark'] .research-section { background: #13191c; }
   [data-theme='dark'] .education-card:nth-child(2)::before { background: #a6bb9a; }
   [data-theme='dark'] .education-logo--wordmark img { filter: drop-shadow(0 0 .65px rgb(248 247 243 / .9)); }

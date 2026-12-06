@@ -25,11 +25,11 @@ The exact dependency versions are recorded in `package-lock.json`. Node.js **24.
 - Editorial hero and an animated illustration connecting data, software, and impact.
 - Light and dark themes, system preference support, and saved theme selection.
 - Professional experience and anonymized Oracle Fusion/OIC and MAS automation case studies.
-- Twelve projects with category filters and accessible case-study dialogs, including the LuminaLearn MERN institute management team project.
+- Ten projects with category filters and accessible case-study dialogs, including the LuminaLearn MERN institute management team project.
 - Source links for TrustRAG and Global AQI, with a separate TrustRAG code link in the research section.
 - Research section with the confirmed **accepted** IEEE ICAC 2026 paper status and a separately identified research manuscript.
 - Completed SLIIT and University of Peradeniya degree entries, plus Kingswood College, Kandy education and examination results.
-- Supplied company logos, transparent education logos, technical skills, and personal interests.
+- A personal SN header logo with light and dark variants, supplied company logos, transparent education logos, technical skills, and personal interests.
 - Responsive desktop, tablet, and mobile layouts; keyboard navigation; reduced-motion support.
 - Email, GitHub, and LinkedIn contact links.
 
@@ -105,7 +105,7 @@ The existing `robots: { index: false, follow: false }` preference is retained in
 ```text
 public/
   icon.svg                  Portfolio favicon
-  logos/                    Company and education image assets
+  logos/                    Personal, company, and education image assets
 scripts/
   check-assets.mjs          Exported asset and route validation
   check-content.mjs         Content, links, and font checks
