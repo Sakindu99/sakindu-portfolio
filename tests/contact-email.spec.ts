@@ -5,7 +5,7 @@ import { mkdir } from 'node:fs/promises';
 const email = 'sakindunivein@gmail.com';
 const gmailUrl = 'https://mail.google.com/mail/?view=cm&fs=1&to=sakindunivein%40gmail.com';
 
-test('contact email opens Gmail in a new tab and offers the email app', async ({ page, context }) => {
+test('contact email opens Gmail in a new tab without extra email controls', async ({ page, context }) => {
   // Verify navigation without signing into Gmail or creating a real draft.
   await context.route('https://mail.google.com/**', route => route.fulfill({
     status: 200, contentType: 'text/html', body: '<title>Compose destination</title>',
@@ -22,52 +22,8 @@ test('contact email opens Gmail in a new tab and offers the email app', async ({
   await expect(popup).toHaveURL(gmailUrl);
   expect(await popup.evaluate(() => window.opener === null)).toBe(true);
   await popup.close();
-  await expect(contact.getByRole('link', { name: 'Open in Email App', exact: true })).toHaveAttribute('href', `mailto:${email}`);
-});
-
-test('contact email copies the recipient and confirms success without moving focus', async ({ page, context }) => {
-  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
-  await page.goto('/');
-  const copy = page.locator('.contact-email-copy');
-  await copy.focus();
-  await page.keyboard.press('Enter');
-  await expect(copy).toHaveText('Copied!');
-  await expect(page.locator('.contact-email-status')).toHaveText('Email copied to clipboard.');
-  await expect(copy).toBeFocused();
-  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(email);
-});
-
-test('contact email copying works without the asynchronous Clipboard API', async ({ page }) => {
-  await page.addInitScript(() => Object.defineProperty(navigator, 'clipboard', { configurable: true, value: undefined }));
-  await page.goto('/');
-  const copy = page.locator('.contact-email-copy');
-  await copy.click();
-  await expect(copy).toHaveText('Copied!');
-  await expect(page.locator('.contact-email-status')).toHaveText('Email copied to clipboard.');
-  await expect(copy).toBeFocused();
-  await expect(page.locator('textarea')).toHaveCount(0);
-});
-
-test('contact email reports blocked copying and lets the visitor retry', async ({ page }) => {
-  await page.addInitScript(() => {
-    Object.defineProperty(navigator, 'clipboard', { configurable: true, value: {
-      writeText: () => Promise.reject(new DOMException('Clipboard blocked', 'NotAllowedError')),
-    } });
-    Object.defineProperty(document, 'execCommand', { configurable: true, value: () => false });
-  });
-  await page.goto('/');
-  const copy = page.locator('.contact-email-copy');
-  await copy.click();
-  await expect(page.locator('.contact-email-status')).toHaveText('Couldn’t copy automatically. Select the address above and copy it.');
-  await expect(copy).toHaveText('Copy Email');
-  await expect(copy).toBeFocused();
-  await expect(page.locator('textarea')).toHaveCount(0);
-  await page.evaluate(() => Object.defineProperty(navigator, 'clipboard', { configurable: true, value: {
-    writeText: () => Promise.resolve(),
-  } }));
-  await copy.click();
-  await expect(copy).toHaveText('Copied!');
-  await expect(page.locator('.contact-email-status')).toHaveText('Email copied to clipboard.');
+  await expect(contact.getByRole('button', { name: 'Copy Email', exact: true })).toHaveCount(0);
+  await expect(contact.getByRole('link', { name: 'Open in Email App', exact: true })).toHaveCount(0);
 });
 
 for (const theme of ['light', 'dark'] as const) {
@@ -81,8 +37,7 @@ for (const theme of ['light', 'dark'] as const) {
       const contact = page.locator('.contact-details');
       await contact.scrollIntoViewIfNeeded();
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-      await expect(contact.getByRole('button', { name: 'Copy Email', exact: true })).toBeVisible();
-      await expect(contact.getByRole('link', { name: 'Open in Email App', exact: true })).toBeVisible();
+      await expect(contact.getByRole('link', { name: `${email} (opens Gmail Compose in a new tab)`, exact: true })).toBeVisible();
       await contact.screenshot({ path: `.qa/contact-email-${theme}-${label}.png` });
       const audit = await new AxeBuilder({ page }).include('#contact').withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
       expect(audit.violations.map(v => ({ id: v.id, targets: v.nodes.map(n => n.target) }))).toEqual([]);
