@@ -13,7 +13,11 @@ for (const term of ['Published in IEEE', 'example.com']) {
   assert.ok(!html.includes(term), `Unconfirmed publication claim or placeholder URL found: ${term}`);
 }
 assert.ok(html.includes('Accepted · IEEE ICAC 2026'), 'Accepted research status must be explicit.');
-assert.ok(!html.includes('Currently pursuing'), 'Degree statuses must reflect the owner’s confirmation that both degrees are completed.');
+const educationCards = [...html.matchAll(/<article class="education-card(?: education-card--school)?">[\s\S]*?<\/article>/g)].map(match => match[0]);
+const sliitCard = educationCards.find(card => card.includes('Sri Lanka Institute of Information Technology'));
+const peradeniyaCard = educationCards.find(card => card.includes('University of Peradeniya'));
+assert.match(sliitCard || '', /class="education-status[^"]*">Completed<\/span>/, 'The SLIIT Data Science degree must be marked completed.');
+assert.match(peradeniyaCard || '', /class="education-status[^"]*">Ongoing<\/span>/, 'The Peradeniya Computer Science degree must be marked ongoing.');
 assert.ok(html.includes('Research manuscript') || html.includes('RESEARCH MANUSCRIPT'), 'Manuscript status must be explicit.');
 assert.ok(!/<a\b[^>]*href="(?:#|)"/i.test(html), 'Dead placeholder links are not allowed.');
 assert.ok(!/<form\b/i.test(html), 'Do not ship an unconnected contact form.');

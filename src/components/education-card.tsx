@@ -15,7 +15,8 @@ export function EducationCard({ item }: { item: EducationEntry }) {
             alt={`${item.institution} ${isSchool ? 'badge' : 'logo'}`}
           />
         </div>
-        <span className={`education-status${item.status === 'Completed' ? ' is-complete' : ''}`}>
+        {/* Preserve the established badge palette independently of its status text. */}
+        <span className="education-status is-complete">
           {item.status}
         </span>
       </div>

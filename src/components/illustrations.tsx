@@ -4,7 +4,7 @@ import { ArtworkMotion } from './artwork-motion';
 export function SystemsArtwork() {
   return (
     <ArtworkMotion>
-      <div className="art-kicker"><span className="tiny-cross" /> A CONNECTED WAY OF THINKING</div>
+      <div className="art-kicker"><span className="tiny-cross" /> DATA SCIENCE & SOFTWARE</div>
       <svg viewBox="0 0 500 480" fill="none" aria-hidden="true">
         <defs>
           <pattern id="hero-grid" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M25 0H0V25" stroke="currentColor" strokeOpacity=".08" /></pattern>
@@ -33,28 +33,28 @@ export function SystemsArtwork() {
         <path d="M385 94L416 63H460M91 356L61 386H20" stroke="#8c867c" />
         <g fill="#8c867c"><circle cx="385" cy="94" r="3"/><circle cx="91" cy="356" r="3"/></g>
       </svg>
-      <figcaption><span>DATA</span><span className="art-caption-line"/><span>SOFTWARE</span><span className="art-caption-line"/><span>IMPACT</span></figcaption>
-      <span className="art-side-note">CURIOSITY, CONNECTED.</span>
+      <figcaption><span>DATA</span><span className="art-caption-line"/><span>SOFTWARE</span><span className="art-caption-line"/><span>RESEARCH</span></figcaption>
+      <span className="art-side-note">SAKINDU NIVEIN.</span>
     </ArtworkMotion>
   );
 }
 
 export function ProjectVisual({kind}: {kind: VisualKind}) {
   return <div className={`project-visual visual-${kind}`} aria-hidden="true">
-    {kind === 'research' ? <div className="research-sketch"><span className="sketch-label">A CLOSER LOOK AT THE ANSWER</span><div className="text-fragments"><i/><i/><i className="fragment-pass"/><i/><i className="fragment-flag"/><i/><i className="fragment-abstain"/><i/></div><div className="decision-key"><span>Pass</span><span>Flag</span><span>Abstain</span></div></div>
+    {kind === 'research' ? <div className="research-sketch"><span className="sketch-label">CHECKING ANSWER SPANS</span><div className="text-fragments"><i/><i/><i className="fragment-pass"/><i/><i className="fragment-flag"/><i/><i className="fragment-abstain"/><i/></div><div className="decision-key"><span>Pass</span><span>Flag</span><span>Abstain</span></div></div>
     : kind === 'oracle' ? <div className="integration-sketch"><span>FUSION</span><i/><strong>OIC</strong><i/><span>CONNECTED<br/>SYSTEMS</span><div className="integration-caption">Report · Transform · Integrate</div></div>
-    : kind === 'automation' ? <div className="automation-sketch"><div><strong>30</strong><span>about 30 days</span></div><span className="metric-line"/><div><strong>5</strong><span>working days</span></div><p>A workflow, rethought.</p></div>
+    : kind === 'automation' ? <div className="automation-sketch"><div><strong>30</strong><span>about 30 days</span></div><span className="metric-line"/><div><strong>5</strong><span>working days</span></div><p>Capacity Unlock Sheets</p></div>
     : kind === 'institute' ? <div className="institute-sketch">
         <div className="institute-sketch-heading"><span>LUMINALEARN</span><span className="institute-status-dot"/></div>
         <div className="institute-sketch-body">
           <div className="institute-id"><svg viewBox="0 0 64 64" fill="none"><path d="M4 4H24V24H4ZM40 4H60V24H40ZM4 40H24V60H4Z" stroke="currentColor" strokeWidth="3"/><path d="M10 10H18V18H10ZM46 10H54V18H46ZM10 46H18V54H10ZM30 4H34V18H30ZM30 24H40V34H30ZM4 30H18V34H4ZM22 30H26V40H22ZM30 40H40V50H30ZM44 30H60V34H44ZM46 40H50V54H46ZM54 40H60V46H54ZM30 56H40V60H30ZM54 52H60V60H54Z" fill="currentColor"/></svg><span>STUDENT ID</span></div>
           <div className="institute-steps"><span><i/>QR check-in</span><span><i/>Fee recorded</span><span><i/>SMS sent</span></div>
         </div>
-        <p className="institute-sketch-footer">One platform · Five roles</p>
+        <p className="institute-sketch-footer">Five user roles</p>
       </div>
     : <svg viewBox="0 0 400 230" fill="none">
         {kind === 'diet' && <><circle cx="200" cy="115" r="82" stroke="currentColor" strokeWidth="1"/><circle cx="200" cy="115" r="66" stroke="currentColor" strokeWidth=".6"/><path d="M186 157C128 133 137 79 179 76C213 74 209 117 186 157Z" fill="#849678"/><path d="M184 151L171 89M176 112L193 98M178 126L155 112" stroke="#e7ecd9"/><path d="M197 125C201 79 251 67 261 102C272 136 233 159 197 125Z" fill="#b96d59"/><path d="M214 112L248 101M212 123L251 118" stroke="#e5bba3"/><circle cx="220" cy="156" r="14" fill="#cfb46a"/><circle cx="244" cy="142" r="11" fill="#cfb46a"/><path d="M83 67V160M74 67V96Q83 109 92 96V67M312 67V160M312 67C333 91 330 113 312 116" stroke="currentColor" strokeWidth="1.5"/></>}
-        {kind === 'air' && <><path d="M50 169H350M50 50V169" stroke="currentColor" opacity=".25"/>{[70,100,130].map(y=><path key={y} d={`M50 ${y}H350`} stroke="currentColor" strokeDasharray="3 5" opacity=".15"/>)}<path d="M50 150C87 145 92 85 126 108S169 161 197 123S238 57 262 81S303 111 350 48V170H50Z" fill="#c1d0cf"/><path d="M50 150C87 145 92 85 126 108S169 161 197 123S238 57 262 81S303 111 350 48" stroke="#436c70" strokeWidth="2"/><circle cx="262" cy="81" r="5" fill="#436c70"/><text x="50" y="204" fill="currentColor" fontSize="13" letterSpacing="2">PATTERNS BECOME PERSPECTIVE</text></>}
+        {kind === 'air' && <><path d="M50 169H350M50 50V169" stroke="currentColor" opacity=".25"/>{[70,100,130].map(y=><path key={y} d={`M50 ${y}H350`} stroke="currentColor" strokeDasharray="3 5" opacity=".15"/>)}<path d="M50 150C87 145 92 85 126 108S169 161 197 123S238 57 262 81S303 111 350 48V170H50Z" fill="#c1d0cf"/><path d="M50 150C87 145 92 85 126 108S169 161 197 123S238 57 262 81S303 111 350 48" stroke="#436c70" strokeWidth="2"/><circle cx="262" cy="81" r="5" fill="#436c70"/><text x="50" y="204" fill="currentColor" fontSize="13" letterSpacing="2">GLOBAL AIR QUALITY DATA</text></>}
         {kind === 'warehouse' && <>{[[70,65],[260,65],[70,156],[260,156]].map(([x,y],i)=><g key={i}><path d={`M${x+35} ${y+10}L200 115`} stroke="#8b9c9d"/><rect x={x} y={y} width="70" height="36" rx="3" fill="#d8e2df" stroke="#66837e"/></g>)}<rect x="156" y="88" width="88" height="56" rx="4" fill="#395c57"/><path d="M173 106H227M173 119H211M173 132H221" stroke="#e4eae3"/></>}
         {kind === 'motor' && <><rect x="143" y="55" width="114" height="120" rx="7" fill="#b6c5b9" stroke="#466451"/><rect x="170" y="84" width="60" height="60" rx="5" fill="#405e4d"/>{[70,93,116,139,162].map(y=><path key={y} d={`M125 ${y}H143M257 ${y}H275`} stroke="#55705b" strokeWidth="4"/>)}<path d="M45 116H64L72 86L88 145L100 116H125M275 116H294L304 91L316 143L326 116H355" stroke="#55705b" strokeWidth="2"/><circle cx="200" cy="114" r="14" stroke="#dce5d8"/></>}
         {kind === 'vision' && <><path d="M85 80V49H119M281 49H315V80M315 153V184H281M119 184H85V153" stroke="#69605b" strokeWidth="2"/>{[[154,100,29],[225,126,34],[154,159,18]].map(([x,y,r],i)=><g key={i}><circle cx={x} cy={y} r={r} fill="#d6b69c"/><rect x={x-r-6} y={y-r-6} width={r*2+12} height={r*2+12} stroke="#785442" strokeDasharray="4 3"/></g>)}</>}

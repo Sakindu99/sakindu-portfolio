@@ -13,16 +13,16 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: 'Sakindu Nivein Rathnasiri — Data, Software & Intelligent Systems',
-  description: 'The portfolio of Sakindu Nivein Rathnasiri. Data Science graduate, Oracle Fusion technical professional, software developer, and trustworthy AI researcher based in Sri Lanka.',
+  title: 'Sakindu Nivein Rathnasiri — Data Science & Software',
+  description: 'Sakindu Nivein Rathnasiri’s portfolio: Oracle Fusion and OIC work, Python automation, software projects, and AI research. Data Science graduate based in Sri Lanka.',
   applicationName: 'Sakindu Nivein — Portfolio',
   authors: [{ name: 'Sakindu Nivein Rathnasiri' }],
   openGraph: {
     title: 'Sakindu Nivein Rathnasiri',
-    description: 'Turning complex data and business workflows into practical software, automation, and intelligent systems.',
+    description: 'My work in Oracle Fusion, Python automation, software development, and AI research.',
     type: 'website', locale: 'en_US', siteName: 'Sakindu Nivein — Portfolio',
   },
-  twitter: { card: 'summary', title: 'Sakindu Nivein Rathnasiri', description: 'Data. Software. Intelligent systems. A personal portfolio from Sri Lanka.' },
+  twitter: { card: 'summary', title: 'Sakindu Nivein Rathnasiri', description: 'Data Science graduate in Sri Lanka. Oracle Fusion work, software projects, and AI research.' },
   // Preserve the existing indexing preference; enable when the public launch is ready.
   robots: { index: false, follow: false },
   icons: { icon: '/icon.svg' },

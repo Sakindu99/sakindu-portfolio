@@ -28,7 +28,7 @@ The exact dependency versions are recorded in `package-lock.json`. Node.js **24.
 - Ten projects with category filters and accessible case-study dialogs, including the LuminaLearn MERN institute management team project.
 - Source links for TrustRAG and Global AQI, with a separate TrustRAG code link in the research section.
 - Research section with the confirmed **accepted** IEEE ICAC 2026 paper status and a separately identified research manuscript.
-- Completed SLIIT and University of Peradeniya degree entries, plus Kingswood College, Kandy education and examination results.
+- Completed SLIIT Data Science degree and ongoing University of Peradeniya Computer Science studies, plus Kingswood College, Kandy education and examination results.
 - A personal SN header logo with light and dark variants, supplied company logos, transparent education logos, technical skills, and personal interests.
 - Responsive desktop, tablet, and mobile layouts; keyboard navigation; reduced-motion support.
 - Email, GitHub, and LinkedIn contact links.

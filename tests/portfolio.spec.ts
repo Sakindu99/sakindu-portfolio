@@ -90,7 +90,7 @@ test('all project filters and native dialog keyboard behavior', async ({ page })
   await expect(page.locator('#research').getByRole('link',{name:'View TrustRAG on GitHub'})).toHaveAttribute('href','https://github.com/Sakindu99/TrustRAG');
   await page.getByRole('button',{name:'Full Stack',exact:true}).click();
   await page.getByRole('button',{name:'Read case study: LUMINALEARN',exact:true}).click();
-  await expect(dialog.getByRole('heading',{name:'Unifying physical and online tuition.'})).toBeVisible();
+  await expect(dialog.getByRole('heading',{name:'Tuition and institute management.'})).toBeVisible();
   await expect(dialog.locator('.tags li')).toHaveText(['MongoDB','Express.js','React','Node.js']);
   await expect(dialog.locator('.case-note')).toContainText('four-member Group F team');
   await expect(dialog.locator('.case-note')).toContainText('Online card checkout is simulated');
