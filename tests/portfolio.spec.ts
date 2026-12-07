@@ -119,7 +119,7 @@ test('mobile menu, disclosures, and contact links', async ({ page }) => {
   await expect(page.locator('.case-accordions details').first()).toHaveAttribute('open','');
   await expect(page.locator('#contact .contact-placeholder')).toHaveCount(0);
   await expect(page.locator('#contact').getByRole('link', { name: 'Connect on LinkedIn' })).toHaveAttribute('href', 'https://www.linkedin.com/in/sakindu-rathnasiri-551395249/');
-  await expect(page.locator('#contact a[href^="mailto:"]')).toHaveAttribute('href', 'mailto:sakindunivein@gmail.com');
+  await expect(page.locator('#contact').getByRole('link', { name: 'Open in Email App', exact: true })).toHaveAttribute('href', 'mailto:sakindunivein@gmail.com');
   await expect(page.locator('#contact form')).toHaveCount(0);
   await expect(page.getByRole('link',{name:'Download résumé'})).toHaveCount(0);
 });
