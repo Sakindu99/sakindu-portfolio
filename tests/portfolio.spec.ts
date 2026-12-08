@@ -114,7 +114,10 @@ test('mobile menu, disclosures, and contact links', async ({ page }) => {
   await expect(page).toHaveURL(/#research$/);
   await page.locator('.research-details summary').click();
   await expect(page.locator('.research-details')).toHaveAttribute('open','');
-  await expect(page.locator('.research-details')).toContainText('not yet confirmed');
+  await expect(page.locator('.research-details')).toContainText('does not cover spans the detector missed');
+  await expect(page.locator('.research-details').getByRole('heading', { name: 'My research contribution', exact: true })).toBeVisible();
+  await expect(page.locator('.research-details')).toContainText('Component 4: Retrieval Attribution Alignment and Evidence Grounding');
+  await expect(page.locator('#research .manuscript')).toHaveCount(0);
   await page.locator('.case-accordions summary').first().click();
   await expect(page.locator('.case-accordions details').first()).toHaveAttribute('open','');
   await expect(page.locator('#contact .contact-placeholder')).toHaveCount(0);

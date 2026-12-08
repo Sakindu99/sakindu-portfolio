@@ -1,5 +1,6 @@
 /**
- * Public portfolio content. Source: the owner's briefs dated 3 December 2026.
+ * Public portfolio content, reviewed against the owner's research documents
+ * and the public TrustRAG implementation on 8 December 2026.
  * Empty strings intentionally represent details awaiting owner confirmation.
  * Add only approved public URLs; the UI handles empty fields without dead links.
  */
@@ -14,11 +15,13 @@ export const profile = {
   portrait: '',
   github: 'https://github.com/Sakindu99',
   headline: 'Data Science Graduate · Oracle Fusion & OIC · Software Development & AI Research',
-  intro: 'I build software and integrations, write reports, and automate tasks that take up too much time.',
+  intro: 'I work on business reports, web applications, and Python tools that reduce manual spreadsheet work.',
   about: [
-    'I’m Sakindu, a developer from Sri Lanka. I’ve completed my Data Science degree at SLIIT and I’m currently studying Computer Science at the University of Peradeniya.',
-    'At MAS Intimates, I worked on Python automation and reporting for industrial engineering. At AperionTech, I worked with Oracle Fusion reporting and integrations. I also build full-stack applications and research the reliability of AI-generated answers.',
-    'I enjoy working on both the data and the software, from understanding a problem to testing the result. Much of my learning comes from debugging code and figuring out why something isn’t working.',
+    'I’m Sakindu Nivein Rathnasiri, a Data Science graduate from SLIIT. I’m also studying Computer Science at the Faculty of Science, University of Peradeniya.',
+    'I enjoy using technology to solve a problem or make an existing process easier. During my internship at MAS Intimates, I built Power BI dashboards, automated spreadsheet work with Python, and worked on apps for the Industrial Engineering department.',
+    'At AperionTech, I gained experience with Oracle Fusion Cloud, including BI Publisher reports, SQL Data Models, HCM and Finance reporting, and Oracle Integration Cloud. My web projects include Diet Plan AI Agent, which connects a React interface to a FastAPI backend for meal planning.',
+    'My final-year research project, TrustRAG, studies unsupported information in AI-generated answers. Within the team, my focus is evidence grounding: connecting parts of an answer to relevant sentences in the source documents so a reviewer can check them.',
+    'Outside work and university, I enjoy trying new technologies and building personal projects. I learn a lot by testing ideas, debugging, and working out why something isn’t behaving as expected.',
   ],
 };
 
@@ -44,26 +47,26 @@ export interface Project {
 export const projects: Project[] = [
   {
     id: 'trustrag', title: 'Hallucination detection for RAG.', eyebrow: 'TRUSTRAG · APPLIED RESEARCH',
-    description: 'Research on detecting unsupported text in RAG answers, with calibrated confidence and conformal coverage guarantees.',
+    description: 'Our final-year research on unsupported text in AI answers. My component connects answer spans to evidence in the retrieved documents.',
     categories: ['AI & Research'], status: 'Accepted · IEEE ICAC 2026', tags: ['ModernBERT', 'RAG', 'Conformal prediction'], featured: true, visual: 'research',
-    problem: 'Retrieval-augmented generation can produce claims that aren’t supported by the retrieved context. A score for the whole answer can miss which specific words or phrases need attention.',
-    approach: 'My work focused on span-level BIO tagging with ModernBERT, Platt scaling, and split conformal prediction. These methods support three decisions for a span: flag, pass, or abstain.',
-    outcome: 'The paper “Span-Level Hallucination Detection with Conformal Coverage Guarantees for Retrieval-Augmented Generation” was accepted for the 8th IEEE International Conference on Advancements in Computing (ICAC 2026).',
-    note: 'Accepted as of 3 December 2026. Presentation, proceedings publication, and IEEE Xplore indexing are not yet confirmed. I’ll add the final results and public paper link when approved.',
+    problem: 'An AI answer can sound convincing even when its source documents do not support it. A score for the whole answer does not show a reviewer which words or statements need checking.',
+    approach: 'The team’s conference study uses ModernBERT and BIO tagging to detect spans, Platt scaling to calibrate confidence, and split conformal prediction for FLAG, PASS, or ABSTAIN decisions. My assigned component, Retrieval Attribution Alignment and Evidence Grounding, compares answer spans with context sentences. It includes sentence embeddings and natural language inference in offline experiments, with a lightweight word-overlap method used in the demo.',
+    outcome: 'Our paper “Span-Level Hallucination Detection with Conformal Coverage Guarantees for Retrieval-Augmented Generation” was accepted for the 8th IEEE International Conference on Advancements in Computing (ICAC 2026). The joint study reproduced competitive detection on RAGTruth and showed that detection and coverage deteriorated on RAGBench.',
+    note: 'The conference results concern the team’s detection and calibration study. My evidence-grounding component has separate code and evaluation records in the repository. The coverage guarantee applies to predicted spans under the method’s assumptions and does not cover spans the detector missed.',
     repo: 'https://github.com/Sakindu99/TrustRAG',
   },
   {
     id: 'oracle', title: 'Oracle Fusion reports and integrations.', eyebrow: 'APERIONTECH · ENTERPRISE SYSTEMS',
-    description: 'Oracle Fusion reports and OIC integrations for finance, fixed assets, and HCM.',
+    description: 'Finance, fixed-asset, and HR reports in Oracle Fusion Cloud, with Oracle Integration Cloud (OIC) flows connecting applications.',
     categories: ['Enterprise'], status: 'Professional work · Development & testing', tags: ['Oracle Fusion', 'OIC', 'BI Publisher'], featured: true, visual: 'oracle',
-    problem: 'Reports needed accurate datasets and adaptable parameters. Integrations needed to move data reliably between applications.',
+    problem: 'Users needed reports with the right data and filters, while integrations had to move that data between business applications.',
     approach: 'I built and troubleshot SQL Data Models, RTF layouts, dependent LOVs, and SOAP/REST integrations. I worked with XML/JSON transformations, Stage File processing, database adapters, business identifiers, and fault handling.',
     outcome: 'I validated ERP and HCM reports, fixed mapping issues, and documented the implementations. The integrations were developed and tested in a development environment.',
     note: 'Client details are kept private. Some tasks were still in testing or limited by environment and database access; I’m not presenting them as production deployments.',
   },
   {
     id: 'mas-automation', title: 'Automating Capacity Unlock Sheets.', eyebrow: 'MAS INTIMATES · PYTHON AUTOMATION',
-    description: 'A Python bot for Capacity Unlock Sheets and style-code-to-SMV mapping in industrial engineering.',
+    description: 'A Python bot that processes Capacity Unlock Sheets and matches style codes to SMV values for industrial engineering.',
     categories: ['Enterprise', 'Data & BI'], status: 'Professional case study', tags: ['Python', 'Excel', 'Workflow automation'], featured: true, visual: 'automation',
     problem: 'Processing Capacity Unlock Sheets and mapping style codes to SMV values took repeated manual spreadsheet work.',
     approach: 'I built and improved a reusable Python bot to process the sheets and map style codes to SMV values.',
@@ -72,7 +75,7 @@ export const projects: Project[] = [
   },
   {
     id: 'diet-plan', title: 'AI-assisted meal planning.', eyebrow: 'DIET PLAN AI AGENT · FULL STACK',
-    description: 'A meal-planning application with AI agents, recipe information, and authenticated user accounts.',
+    description: 'Diet Plan AI Agent combines meal preferences and recipe information in a web app with user accounts and AI-assisted planning.',
     categories: ['Full Stack', 'AI & Research'], status: 'Software project · Public repository', tags: ['React', 'FastAPI', 'MongoDB'], featured: true, visual: 'diet',
     problem: 'The application needed to bring meal preferences, recipes, and planning features into one place.',
     approach: 'I connected a React and Tailwind frontend to a FastAPI backend, MongoDB, JWT authentication, recipe APIs, and AI agents.',
@@ -92,7 +95,7 @@ export const projects: Project[] = [
   },
   {
     id: 'luminalearn', title: 'Tuition and institute management.', eyebrow: 'LUMINALEARN · MERN FULL STACK',
-    description: 'A MERN application for tuition institutes, with QR attendance, fee records, parent SMS alerts, and online learning.',
+    description: 'LuminaLearn helps tuition institutes manage QR attendance, fee records, parent SMS alerts, and online learning using the MERN stack.',
     categories: ['Full Stack'], status: 'Academic team project · Peradeniya', tags: ['MongoDB', 'Express.js', 'React', 'Node.js'], featured: false, visual: 'institute',
     problem: 'Tuition institutes need to manage in-person classes alongside online learning, with separate access for administrators, teachers, counter staff, students, and parents.',
     approach: 'I co-developed the platform using React, Tailwind CSS, Node.js, Express APIs, and MongoDB. It includes five role-based dashboards, QR attendance, digital student IDs, counter payment records, SMS notifications, live classrooms, quizzes, and learning materials.',
@@ -111,7 +114,7 @@ export const projects: Project[] = [
   },
   {
     id: 'motor', title: 'Sensor-based motor monitoring.', eyebrow: 'SMART MOTOR MONITORING · IOT',
-    description: 'An ESP32 project for collecting sensor readings and sending live telemetry to Firebase Realtime Database.',
+    description: 'An ESP32 project that collects motor sensor readings and sends them to Firebase Realtime Database for monitoring.',
     categories: ['IoT'], status: 'IoT project', tags: ['ESP32', 'Firebase', 'Arduino IDE'], featured: false, visual: 'motor',
     problem: 'The project involved collecting motor sensor readings and transmitting them to a database.',
     approach: 'I worked with ESP32, L298N, ACS712, MPU6050, and DHT11 components. Troubleshooting covered sensor noise, wiring, firmware uploads, Arduino libraries, and Firebase SSL connectivity.',
@@ -139,10 +142,10 @@ export const experiences = [
   {
     company: 'AperionTech', discipline: 'Oracle Fusion Cloud & enterprise integrations',
     logo: {src: '/logos/aperiontech.png', width: 148, height: 152},
-    officialTitle: 'Oracle Fusion Cloud Support Intern', dates: 'Oct–Nov 2026 · Internship', context: 'Professional experience',
-    description: 'I worked on Oracle Fusion reports and integrations based on business requirements.',
+    officialTitle: 'Oracle Fusion Cloud Support Intern', dates: 'Oct to Nov 2026 · Internship', context: 'Professional experience',
+    description: 'I worked on business reports in Oracle Fusion Cloud and tested integrations between applications.',
     bullets: [
-      'Developed and troubleshot BI Publisher reports, parameterized SQL Data Models, RTF layouts, and dependent LOVs.',
+      'Developed and troubleshot BI Publisher reports, SQL Data Models with user-selected parameters, RTF layouts, and dependent lists of values (LOVs).',
       'Supported ERP and HCM reporting across finance, fixed assets, employee records, leave, and benefits workflows.',
       'Built and tested OIC flows using SOAP/REST, XML/JSON mapping, Stage File processing, database adapters, and fault handling.',
     ],
@@ -156,7 +159,7 @@ export const experiences = [
   {
     company: 'MAS Intimates', discipline: 'Industrial engineering analytics & automation',
     logo: {src: '/logos/mas-intimates.png', width: 258, height: 201},
-    officialTitle: 'Power BI Intern', dates: 'Aug 2025 – Jan 2026', context: 'Internship experience',
+    officialTitle: 'Power BI Intern', dates: 'Aug 2025 to Jan 2026', context: 'Internship experience',
     description: 'My work covered reporting, automation, and internal apps in the Work-Study / MCI environment.',
     bullets: [
       'Built a Power BI Sample Room Sample Tracking Dashboard from cleaned and structured operational Excel data.',
@@ -172,19 +175,42 @@ export const experiences = [
 ];
 
 export const research = {
+  projectTitle: 'TrustRAG: Span-Level Calibrated Hallucination Detection for Retrieval-Augmented Generation',
   title: 'Span-Level Hallucination Detection with Conformal Coverage Guarantees for Retrieval-Augmented Generation',
   conference: '8th IEEE International Conference on Advancements in Computing',
+  authors: ['Samadhi Rathnayake', 'Wimukthi Gunarathna', 'Sadini Wanniarachchi', 'Sakindu Rathnasiri', 'Sivakumar Ranya'],
   status: 'Accepted · IEEE ICAC 2026',
   paperUrl: '',
   repoUrl: 'https://github.com/Sakindu99/TrustRAG',
-  description: 'My research focuses on finding unsupported text in RAG answers. I work at the span level, using calibrated confidence to help decide when a system should flag text, pass it, or abstain.',
+  description: 'AI answers can sound convincing even when the source documents do not support them. This can happen in Retrieval-Augmented Generation (RAG), where an AI uses retrieved documents to answer a question. Our research identifies parts of an answer that need checking and studies how much confidence to place in those warnings.',
+  focusIntro: 'TrustRAG is our collaborative final-year project at SLIIT. My focus is evidence grounding: matching parts of an answer with relevant source sentences so a reviewer can investigate the prediction.',
   methods: ['ModernBERT & BIO tagging', 'Platt scaling', 'Split conformal prediction', 'Flag · Pass · Abstain'],
-  evaluation: 'I evaluate span-level detection, calibration, and the tradeoff between coverage and abstention. Distribution shift and transferring calibration across domains remain challenges.',
-  manuscriptTitle: 'Racing the Quantum Clock: A Systematic Review of Post-Quantum Cryptography Migration and the Harvest-Now-Decrypt-Later Threat',
-  manuscriptDescription: 'This manuscript reviews quantum threats, post-quantum standards, hybrid migration, crypto-agility, and implementation assurance. Its publication and peer-review status are not confirmed.',
+  scope: 'The university project has four components: span detection, calibration and conformal prediction, error explanation, and retrieval attribution. The original plan also proposed bounded verification within the explanation component. Our ICAC paper reports the detection and calibration study, including conformal prediction and tests on a different dataset. It does not report the results of all four components.',
+  workflow: [
+    'The system takes a question, retrieved context, and an AI-generated answer. A ModernBERT token classifier examines the answer. BIO tags mark the beginning, inside, and outside of predicted spans, helping locate the words that may be unsupported. A single score for the whole answer cannot show this detail.',
+    'Token probabilities are averaged into a score for each predicted span. Platt scaling adjusts these scores using held-out calibration data, so we can compare confidence with observed correctness. Split conformal prediction then returns a set of possible labels at a chosen risk level.',
+  ],
+  decisions: 'FLAG means the set contains only the unsupported label. PASS means it contains only the supported label. ABSTAIN means both labels, or neither, remain, so the span is left for review. A PASS is not a guarantee that the entire answer is correct.',
+  contribution: [
+    'My assigned component is Component 4: Retrieval Attribution Alignment and Evidence Grounding. I investigate which sentences in the retrieved documents can help someone check an answer span. Evidence may support a statement, contradict it, or be missing.',
+    'I developed a pipeline that splits retrieved context into sentences and compares them with answer spans and their surrounding sentences. The offline experiments compare sentence embeddings and natural language inference (NLI) with simpler word-overlap methods. They also examine disagreements between the detector and the evidence assessment, and whether the quoted evidence actually comes from the supplied context.',
+    'The demo uses a lightweight word-overlap scorer and can withhold an attribution when evidence is weak. The neural comparisons and attribution evaluations are recorded separately in the repository. Combining evidence with detection did not show a reliable improvement over the detector alone. These are Component 4 findings, separate from the conference results below.',
+  ],
+  findingsIntro: 'These four findings come from our joint ICAC paper’s detection and calibration experiments.',
+  findings: [
+    { title: 'Detection on RAGTruth', text: 'ModernBERT achieved an example-level F1 of 0.7623 on the test set, compared with 0.7607 for the similarly sized LettuceDetect base model. F1 balances precision and recall. The difference was within variation across training runs, so we report this as a competitive reproduction on a free-tier GPU.' },
+    { title: 'Confidence calibration', text: 'Platt scaling reduced predicted-span expected calibration error (ECE) from 0.2293 to 0.0644, about 71.9%. A constant predictor that ignores the input scored 0.0601, so lower ECE alone does not establish better hallucination detection. Calibration changes how confidence is expressed, not the detector’s ability to rank spans.' },
+    { title: 'Coverage and abstention', text: 'At a 90% target, measured RAGTruth coverage was 88.08%. The target lay within the reported 95% bootstrap interval of 85.3% to 90.1%. About 48% of predicted spans led to abstention. Coverage measures how often the prediction set contains the correct span label, including sets that leave a decision open for review.' },
+    { title: 'Transfer to RAGBench', text: 'Example-level F1 fell to 0.1861 on this different dataset. In the question-grouped comparison, coverage was 73.98% against a 90% target. Refitting the calibration layer on 25 labelled target responses brought mean coverage to 90.36% across draws containing both classes. This restored average coverage in that protocol, not the underlying detection accuracy or a guarantee for every draw.' },
+  ],
+  limitations: [
+    'Finding exact character boundaries remains difficult. Strict span-exact F1 was 0.1485. The conformal guarantee applies only to predicted spans under the method’s assumptions, including calibration and future data being exchangeable, or statistically comparable. It does not cover spans the detector missed.',
+    'RAGTruth and RAGBench also use different annotation methods, so the transfer result reflects more than a change of subject matter. The ICAC study did not measure whether abstention saves reviewers time. Better span boundaries, matched annotations across datasets, and studies of human review costs remain useful next steps.',
+  ],
+  significance: 'For me, a useful warning should give someone a place to start checking. Highlighting a questionable phrase, showing the relevant source text, and leaving uncertain cases for review could make AI answers easier to investigate. The research measures parts of that process; it does not guarantee that every answer is correct.',
   explorations: [
     { title: 'AI for Sri Lankan agriculture', description: 'I’m exploring agentic and edge AI for paddy disease detection, environmental reasoning, and yield optimization in Sri Lanka.' },
-    { title: 'Human–AI decision systems', description: 'I’m exploring confidence estimation, feedback memory, recovery from errors, and explainable decisions that keep people involved.' },
+    { title: 'Human and AI decision making', description: 'I’m interested in how confidence estimates, feedback, and explanations can help people review AI suggestions and recover from errors.' },
   ],
 };
 
@@ -228,7 +254,7 @@ export const skills = [
 ];
 
 export const milestones = [
-  { label: 'Accepted paper', title: 'IEEE ICAC 2026', detail: 'My paper on span-level hallucination detection for RAG was accepted.' },
+  { label: 'Accepted paper', title: 'IEEE ICAC 2026', detail: 'Our team’s paper on span-level hallucination detection for RAG was accepted.' },
   { label: 'MAS automation', title: '30 days to 5', detail: 'Reported for the Capacity Unlock Sheet workflow at MAS: about 30 days down to five working days.' },
   { label: 'Internal presentations', title: 'Tech Wave & OPSCORE', detail: 'I presented my Python automation work at MAS Tech Wave and OPSCORE.' },
 ];
@@ -237,5 +263,5 @@ export const interests = [
   { title: 'Cricket', description: 'I follow Virat Kohli and RCB, and enjoy thinking about IPL team strategy.', icon: 'cricket' },
   { title: 'Formula 1', description: 'I follow Formula 1, enjoy the Silverstone and Barcelona race weekends, and like learning about the engineering behind the cars.', icon: 'racing' },
   { title: 'Gaming & Marvel', description: 'I enjoy Marvel, gaming, and keeping up with new PC technology.', icon: 'gaming' },
-  { title: 'Curiosity', description: 'I like experimenting with software and figuring out why something isn’t working.', icon: 'spark' },
+  { title: 'Personal projects', description: 'I try out new software tools and use small projects to learn how they work.', icon: 'spark' },
 ];

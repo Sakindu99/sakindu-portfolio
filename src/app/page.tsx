@@ -25,7 +25,7 @@ export default function Portfolio() {
           <div className="hero-copy"><p className="eyebrow hello">HELLO, I’M</p><h1 id="hero-title"><span>Sakindu Nivein </span><span>Rathnasiri<span className="name-period">.</span></span></h1><p className="hero-subtitle">{profile.headline}</p><p className="hero-intro">{profile.intro}</p><div className="hero-actions"><a href="#work" className="button button-dark">Explore my work</a><ExternalLink href={profile.github} className="button button-quiet"><SmallIcon name="github"/> View GitHub</ExternalLink></div></div>
           <SystemsArtwork/>
         </div>
-        <div className="hero-foot"><p>Data Science graduate.<br/><em>Computer Science student.</em></p><a href="#research" className="research-teaser"><span className="research-seal">ICAC<br/><strong>2026</strong></span><span><span className="eyebrow">RESEARCH UPDATE</span><strong>My research paper was accepted at IEEE ICAC 2026.</strong><span className="teaser-link">About the research</span></span></a></div>
+        <div className="hero-foot"><p>Data Science graduate.<br/><em>Computer Science student.</em></p><a href="#research" className="research-teaser"><span className="research-seal">ICAC<br/><strong>2026</strong></span><span><span className="eyebrow">RESEARCH UPDATE</span><strong>Our TrustRAG paper was accepted at IEEE ICAC 2026.</strong><span className="teaser-link">About the research</span></span></a></div>
       </section>
 
       <section id="about" className="section shell about-section" aria-labelledby="about-title" data-reveal>
@@ -40,7 +40,7 @@ export default function Portfolio() {
             <div className="experience-identity"><span className="company-mark"><Image className="company-logo" src={experience.logo.src} width={experience.logo.width} height={experience.logo.height} alt={`${experience.company} logo`} /></span><h3>{experience.company}</h3><p>{experience.context}</p><p className="experience-date">{experience.dates || <><span aria-hidden="true">—</span><span className="sr-only">Employment dates awaiting confirmation</span></>}</p></div>
             <div className="experience-content"><h4>{experience.officialTitle || experience.discipline}</h4><p>{experience.description}</p><ul className="experience-bullets">{experience.bullets.map(b=><li key={b}>{b}</li>)}</ul><ul className="tags">{experience.tags.map(tag=><li key={tag}>{tag}</li>)}</ul><div className="case-accordions">{experience.details.map(detail=><details key={detail.title}><summary>{detail.title}<SmallIcon name="plus"/></summary><p>{detail.text}</p></details>)}</div></div>
           </article>)}</div>
-          <p className="quiet-note">The AperionTech dates are from the internship listed in my résumé. The technical work here includes broader experience; any later role and dates still need confirmation. I’ve left out client-identifying details.</p>
+          <p className="quiet-note">The AperionTech dates refer to the internship in my résumé. The technical examples cover my broader Oracle experience. I’ve left out client names and private business details.</p>
         </div>
       </section>
 
@@ -51,7 +51,25 @@ export default function Portfolio() {
 
       <section id="research" className="research-section section" aria-labelledby="research-title">
         <div className="shell"><div className="research-top"><p className="eyebrow">RESEARCH & PUBLICATIONS</p><span className="research-date">Status as of {profile.updatedAt}</span></div>
-          <div className="research-feature" data-reveal><div className="research-feature-main"><span className="accepted-label"><SmallIcon name="spark"/>{research.status}</span><h2 id="research-title">Hallucination detection<br/>for <em>RAG systems.</em></h2><p className="research-lead">{research.description}</p><h3>{research.title}</h3><p className="conference">{research.conference}</p><div className="research-methods">{research.methods.map(method=><span key={method}>{method}</span>)}</div><details className="research-details"><summary>Methods & evaluation <SmallIcon name="plus"/></summary><p>{research.evaluation}</p><p>I’ll add the final evaluation results and public paper link once approved. The paper is accepted; presentation, proceedings publication, and IEEE Xplore indexing are not yet confirmed.</p></details>
+          <div className="research-feature" data-reveal><div className="research-feature-main"><span className="accepted-label"><SmallIcon name="spark"/>{research.status}</span><h2 id="research-title">TrustRAG<br/><em>research.</em></h2><p className="research-lead">{research.description}</p><p className="research-lead">{research.focusIntro}</p><h3>{research.title}</h3><p className="conference">{research.conference}</p><p className="conference">Authors: {research.authors.join(', ')}</p><div className="research-methods">{research.methods.map(method=><span key={method}>{method}</span>)}</div>
+              <details className="research-details">
+                <summary>How it works, my contribution & findings <SmallIcon name="plus"/></summary>
+                <h3>The university project and conference paper</h3>
+                <p><strong>{research.projectTitle}</strong></p>
+                <p>{research.scope}</p>
+                <h3>How the system works</h3>
+                {research.workflow.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
+                <p>{research.decisions}</p>
+                <h3>My research contribution</h3>
+                {research.contribution.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
+                <h3>Research findings</h3>
+                <p>{research.findingsIntro}</p>
+                {research.findings.map(finding => <p key={finding.title}><strong>{finding.title}.</strong> {finding.text}</p>)}
+                <h3>Limitations and future work</h3>
+                {research.limitations.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
+                <h3>Why it matters</h3>
+                <p>{research.significance}</p>
+              </details>
               {(research.paperUrl || research.repoUrl) && <div className="research-links">
                 {research.repoUrl && <ExternalLink href={research.repoUrl} className="button button-light"><SmallIcon name="github"/> View TrustRAG on GitHub</ExternalLink>}
                 {research.paperUrl && <ExternalLink href={research.paperUrl} className="button button-light">Read the paper</ExternalLink>}
@@ -59,7 +77,7 @@ export default function Portfolio() {
             </div>
             <div className="research-aside" aria-label="Conceptual research pipeline"><div className="research-symbol" aria-hidden="true">{[0,1,2,3,4,5].map(i=><span key={i} style={{transform:`rotate(${i*30}deg)`}}/>)}</div><p className="eyebrow">HOW THE METHOD WORKS</p><ol className="research-pipeline"><li><span>Locate</span><p>Identify unsupported spans.</p></li><li><span>Calibrate</span><p>Calibrate confidence scores.</p></li><li><span>Decide</span><p>Flag, pass, or abstain.</p></li></ol><p className="research-art-note">A summary of the research method.</p></div>
           </div>
-          <div className="research-secondary" data-reveal><article className="manuscript"><span className="eyebrow">RESEARCH MANUSCRIPT</span><h3>{research.manuscriptTitle}</h3><p>{research.manuscriptDescription}</p><div className="research-tags"><span>Post-quantum cryptography</span><span>Crypto-agility</span><span>HNDL</span></div></article><div className="explorations"><p className="eyebrow">OTHER RESEARCH INTERESTS</p>{research.explorations.map(item=><article key={item.title}><h3>{item.title}</h3><p>{item.description}</p></article>)}<p className="research-art-note">These are research ideas I’m exploring.</p></div></div>
+          <div className="research-secondary" data-reveal><div className="explorations"><p className="eyebrow">OTHER RESEARCH INTERESTS</p>{research.explorations.map(item=><article key={item.title}><h3>{item.title}</h3><p>{item.description}</p></article>)}<p className="research-art-note">These are research ideas I’m exploring.</p></div></div>
         </div>
       </section>
 

@@ -1,4 +1,4 @@
-# Sakindu Nivein Rathnasiri — Personal Portfolio
+# Sakindu Nivein Rathnasiri | Personal Portfolio
 
 A responsive, editorial portfolio presenting my work across Data Science, software development, Oracle Fusion Cloud, enterprise integrations, and AI research.
 
@@ -22,12 +22,12 @@ The exact dependency versions are recorded in `package-lock.json`. Node.js **24.
 
 ## Features
 
-- Editorial hero and an animated illustration connecting data, software, and impact.
+- Editorial hero and an animated illustration of data, software, and research.
 - Light and dark themes, system preference support, and saved theme selection.
 - Professional experience and anonymized Oracle Fusion/OIC and MAS automation case studies.
 - Ten projects with category filters and accessible case-study dialogs, including the LuminaLearn MERN institute management team project.
 - Source links for TrustRAG and Global AQI, with a separate TrustRAG code link in the research section.
-- Research section with the confirmed **accepted** IEEE ICAC 2026 paper status and a separately identified research manuscript.
+- TrustRAG research with the **accepted** IEEE ICAC 2026 paper, its reported findings and limitations, and my separate Component 4 work on retrieval attribution and evidence grounding.
 - Completed SLIIT Data Science degree and ongoing University of Peradeniya Computer Science studies, plus Kingswood College, Kandy education and examination results.
 - A personal SN header logo with light and dark variants, supplied company logos, transparent education logos, technical skills, and personal interests.
 - Responsive desktop, tablet, and mobile layouts; keyboard navigation; reduced-motion support.

@@ -24,7 +24,7 @@ export function ArtworkMotion({children}: {children: ReactNode}) {
     };
   }, []);
 
-  return <figure ref={figure} className="systems-art" aria-label="An abstract illustration connecting data, software, and intelligent systems">
+  return <figure ref={figure} className="systems-art" aria-label="An abstract illustration of data, software, and research">
     {children}
   </figure>;
 }

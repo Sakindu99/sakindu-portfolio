@@ -18,7 +18,10 @@ const sliitCard = educationCards.find(card => card.includes('Sri Lanka Institute
 const peradeniyaCard = educationCards.find(card => card.includes('University of Peradeniya'));
 assert.match(sliitCard || '', /class="education-status[^"]*">Completed<\/span>/, 'The SLIIT Data Science degree must be marked completed.');
 assert.match(peradeniyaCard || '', /class="education-status[^"]*">Ongoing<\/span>/, 'The Peradeniya Computer Science degree must be marked ongoing.');
-assert.ok(html.includes('Research manuscript') || html.includes('RESEARCH MANUSCRIPT'), 'Manuscript status must be explicit.');
+assert.ok(!/Racing the Quantum Clock|RESEARCH MANUSCRIPT|peer-review status|class="manuscript"/.test(html), 'The removed manuscript card and its disclaimer must not be displayed.');
+assert.ok(html.includes('Component 4: Retrieval Attribution Alignment and Evidence Grounding'), 'The individual research component must be identified.');
+assert.ok(html.includes('joint ICAC paper'), 'The paper results must be attributed to the team.');
+assert.ok(!/TAF_DOCUMENT|\bIT\d{8}\b/.test(html), 'Internal assessment documents and student identifiers must stay private.');
 assert.ok(!/<a\b[^>]*href="(?:#|)"/i.test(html), 'Dead placeholder links are not allowed.');
 assert.ok(!/<form\b/i.test(html), 'Do not ship an unconnected contact form.');
 const cssDir = 'out/_next/static/chunks';
