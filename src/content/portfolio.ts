@@ -21,7 +21,7 @@ export const profile = {
     'I enjoy using technology to solve a problem or make an existing process easier. During my internship at MAS Intimates, I built Power BI dashboards, automated spreadsheet work with Python, and worked on apps for the Industrial Engineering department.',
     'At AperionTech, I gained experience with Oracle Fusion Cloud, including BI Publisher reports, SQL Data Models, HCM and Finance reporting, and Oracle Integration Cloud. My web projects include Diet Plan AI Agent, which connects a React interface to a FastAPI backend for meal planning.',
     'My final-year research project, TrustRAG, studies unsupported information in AI-generated answers. Within the team, my focus is evidence grounding: connecting parts of an answer to relevant sentences in the source documents so a reviewer can check them.',
-    'Outside work and university, I enjoy trying new technologies and building personal projects. I learn a lot by testing ideas, debugging, and working out why something isn’t behaving as expected.',
+    'Outside work and university, I enjoy trying new technologies and building personal projects. I learn a lot by testing ideas, debugging, and working out why something isn’t behaving as expected. I’m also a cricket and Formula 1 fan, and I enjoy gaming and keeping up with PC hardware.',
   ],
 };
 
