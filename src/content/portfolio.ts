@@ -80,7 +80,7 @@ export const projects: Project[] = [
     description: 'A university group project for meal planning, nutrition questions, and daily food tracking, built with React, FastAPI, and three specialized AI agents.',
     categories: ['Full Stack', 'AI & Research'], status: 'Software project · Public repository', tags: ['React', 'FastAPI', 'MongoDB'], featured: true, visual: 'diet',
     problem: 'We wanted users to plan meals, understand nutritional information, and keep track of their eating habits in one place, using their dietary preferences, fitness goals, and profiles.',
-    approach: 'The React frontend connects to a Python FastAPI backend through REST APIs. The backend coordinates three specialized agents for nutrition analysis, recipe recommendations, and diet tracking. MongoDB stores user data and chat history, with JWT authentication for user accounts.',
+    approach: 'The React frontend connects to a Python FastAPI backend through REST APIs. A coordinator routes questions to the Nutrition Calculator, Recipe Finder, and Diet Tracker agents, then combines their responses. MongoDB stores profiles, meal plans, nutrition logs, and chat history, with JWT authentication for user accounts.',
     outcome: 'The app brings together personalized meal planning, AI nutrition chat, recipe recommendations, and calorie and macronutrient analysis. Users can manage their profiles, log daily meals, and track their progress. The group project’s source code is public on GitHub.',
     stack: ['React', 'Vite', 'Tailwind CSS', 'Python', 'FastAPI', 'MongoDB', 'REST APIs', 'JWT', 'AI agent orchestration'],
     screenshots: [
@@ -90,7 +90,6 @@ export const projects: Project[] = [
       { name: 'Profile and dietary preferences', src: '/projects/diet-plan/preferences.webp', thumbnail: '/projects/diet-plan/preferences-thumb.webp', alt: 'Profile setup form with activity level and dietary preference checkboxes' },
       { name: 'Sign in', src: '/projects/diet-plan/login.webp', thumbnail: '/projects/diet-plan/login-thumb.webp', alt: 'Sign-in screen with email and password fields beside a food photograph' },
     ],
-    note: 'This is an educational project. I don’t claim clinical validation or offer it as medical advice.',
     repo: 'https://github.com/Sakindu99/Diet-Plan-AI-Agent',
   },
   {
