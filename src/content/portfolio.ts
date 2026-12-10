@@ -100,7 +100,6 @@ export const projects: Project[] = [
     problem: 'Our group worked with approximately 23,463 air-quality records covering 174 countries. Missing location data and target-related columns needed attention before we could model PM2.5 AQI values.',
     approach: 'We removed 428 rows with missing country or city values, excluded the high-cardinality city field, and one-hot encoded country. We removed overall AQI and category columns to prevent target leakage, then compared Linear Regression with Random Forest using an 80/20 train/test split. Pollutant distributions and a correlation heatmap supported exploratory analysis; the heatmap is not a list of training features.',
     outcome: 'The report gives Random Forest test-set scores of R² 0.7152, MAE 16.06, and RMSE 30.17. R² measures explained variance, not classification accuracy. Our Streamlit app lets users enter country and pollutant AQI values, view PM2.5 AQI predictions, and compare model outputs.',
-    note: 'This collaborative university project predicts PM2.5 AQI from supplied inputs. It does not provide live air-quality monitoring or forecast future conditions. The report’s unusually poor Linear Regression baseline metrics need verification, so they are not reproduced here.',
     stack: ['Python', 'pandas', 'NumPy', 'scikit-learn', 'Streamlit', 'Matplotlib', 'Seaborn'],
     galleryCaption: 'Application screens and analysis figures extracted from our project report. Gauge and bar-chart values are example predictions, not evaluation scores. Select an image to enlarge it.',
     screenshots: [
