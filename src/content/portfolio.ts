@@ -43,6 +43,7 @@ export interface Project {
   note?: string;
   repo?: string;
   stack?: string[];
+  galleryCaption?: string;
   screenshots?: { name: string; src: string; thumbnail: string; alt: string }[];
 }
 
@@ -94,12 +95,22 @@ export const projects: Project[] = [
   },
   {
     id: 'aqi', title: 'Global air quality prediction.', eyebrow: 'GLOBAL AQI · DATA SCIENCE',
-    description: 'A Streamlit dashboard for exploring air-quality data from 174+ countries and predicting PM2.5.',
+    description: 'A university group project comparing Linear Regression and Random Forest to predict PM2.5 AQI from pollutant and country data, with an interactive Streamlit app.',
     categories: ['Data & BI', 'AI & Research'], status: 'Data science project', tags: ['Random Forest', 'Python', 'Streamlit'], featured: true, visual: 'air',
-    problem: 'The air-quality data needed cleaning and preparation before it could be used for analysis and prediction.',
-    approach: 'I worked on data preparation, feature engineering, Random Forest evaluation for PM2.5 prediction, and a Streamlit interface for visual analysis.',
-    outcome: 'The interactive dashboard supports data exploration and PM2.5 prediction using records from 174+ countries.',
-    note: 'I’ll add model scores and a public demo once they’re verified. The dashboard is a project showcase and does not provide live air-quality monitoring.',
+    problem: 'Our group worked with approximately 23,463 air-quality records covering 174 countries. Missing location data and target-related columns needed attention before we could model PM2.5 AQI values.',
+    approach: 'We removed 428 rows with missing country or city values, excluded the high-cardinality city field, and one-hot encoded country. We removed overall AQI and category columns to prevent target leakage, then compared Linear Regression with Random Forest using an 80/20 train/test split. Pollutant distributions and a correlation heatmap supported exploratory analysis; the heatmap is not a list of training features.',
+    outcome: 'The report gives Random Forest test-set scores of R² 0.7152, MAE 16.06, and RMSE 30.17. R² measures explained variance, not classification accuracy. Our Streamlit app lets users enter country and pollutant AQI values, view PM2.5 AQI predictions, and compare model outputs.',
+    note: 'This collaborative university project predicts PM2.5 AQI from supplied inputs. It does not provide live air-quality monitoring or forecast future conditions. The report’s unusually poor Linear Regression baseline metrics need verification, so they are not reproduced here.',
+    stack: ['Python', 'pandas', 'NumPy', 'scikit-learn', 'Streamlit', 'Matplotlib', 'Seaborn'],
+    galleryCaption: 'Application screens and analysis figures extracted from our project report. Gauge and bar-chart values are example predictions, not evaluation scores. Select an image to enlarge it.',
+    screenshots: [
+      { name: 'PM2.5 AQI prediction gauges', src: '/projects/aqi/prediction-gauges.webp', thumbnail: '/projects/aqi/prediction-gauges-thumb.webp', alt: 'Random Forest and Linear Regression gauges showing example PM2.5 AQI predictions of 175.6 and 117.5' },
+      { name: 'Model predictions and input summary', src: '/projects/aqi/model-comparison.webp', thumbnail: '/projects/aqi/model-comparison-thumb.webp', alt: 'Bar chart comparing model predictions with the supplied country and pollutant AQI inputs' },
+      { name: 'Streamlit pollutant inputs', src: '/projects/aqi/pollutant-inputs.webp', thumbnail: '/projects/aqi/pollutant-inputs-thumb.webp', alt: 'Streamlit sidebar with country selection, CO, ozone and NO2 AQI controls, and the prediction button' },
+      { name: 'Random Forest feature importance', src: '/projects/aqi/feature-importance.webp', thumbnail: '/projects/aqi/feature-importance-thumb.webp', alt: 'Top ten Random Forest feature importances, led by country India, CO AQI and ozone AQI' },
+      { name: 'Exploratory correlation heatmap', src: '/projects/aqi/correlation-heatmap.webp', thumbnail: '/projects/aqi/correlation-heatmap-thumb.webp', alt: 'Exploratory correlation matrix for overall AQI and four pollutant AQI values, separate from training feature selection' },
+      { name: 'Pollutant AQI distributions', src: '/projects/aqi/pollutant-distributions.webp', thumbnail: '/projects/aqi/pollutant-distributions-thumb.webp', alt: 'Four histograms showing the distributions of CO, ozone, NO2 and PM2.5 AQI values' },
+    ],
     repo: 'https://github.com/Sakindu99/Global-Air-Pollution-Prediction-Model',
   },
   {
