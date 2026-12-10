@@ -42,6 +42,8 @@ export interface Project {
   outcome: string;
   note?: string;
   repo?: string;
+  stack?: string[];
+  screenshots?: { name: string; src: string; thumbnail: string; alt: string }[];
 }
 
 export const projects: Project[] = [
@@ -75,11 +77,19 @@ export const projects: Project[] = [
   },
   {
     id: 'diet-plan', title: 'AI-assisted meal planning.', eyebrow: 'DIET PLAN AI AGENT · FULL STACK',
-    description: 'Diet Plan AI Agent combines meal preferences and recipe information in a web app with user accounts and AI-assisted planning.',
+    description: 'A university group project for meal planning, nutrition questions, and daily food tracking, built with React, FastAPI, and three specialized AI agents.',
     categories: ['Full Stack', 'AI & Research'], status: 'Software project · Public repository', tags: ['React', 'FastAPI', 'MongoDB'], featured: true, visual: 'diet',
-    problem: 'The application needed to bring meal preferences, recipes, and planning features into one place.',
-    approach: 'I connected a React and Tailwind frontend to a FastAPI backend, MongoDB, JWT authentication, recipe APIs, and AI agents.',
-    outcome: 'The project combines an authenticated frontend, backend APIs, and AI-assisted meal planning. The source code is public on GitHub.',
+    problem: 'We wanted users to plan meals, understand nutritional information, and keep track of their eating habits in one place, using their dietary preferences, fitness goals, and profiles.',
+    approach: 'The React frontend connects to a Python FastAPI backend through REST APIs. The backend coordinates three specialized agents for nutrition analysis, recipe recommendations, and diet tracking. MongoDB stores user data and chat history, with JWT authentication for user accounts.',
+    outcome: 'The app brings together personalized meal planning, AI nutrition chat, recipe recommendations, and calorie and macronutrient analysis. Users can manage their profiles, log daily meals, and track their progress. The group project’s source code is public on GitHub.',
+    stack: ['React', 'Vite', 'Tailwind CSS', 'Python', 'FastAPI', 'MongoDB', 'REST APIs', 'JWT', 'AI agent orchestration'],
+    screenshots: [
+      { name: 'Dashboard overview', src: '/projects/diet-plan/dashboard.webp', thumbnail: '/projects/diet-plan/dashboard-thumb.webp', alt: 'Demo dashboard with nutrition summary cards and shortcuts to chat, meal planning, progress, and recipes' },
+      { name: 'AI Nutrition Assistant', src: '/projects/diet-plan/assistant.webp', thumbnail: '/projects/diet-plan/assistant-thumb.webp', alt: 'Nutrition assistant with nutrition analysis, recipe and tracking options, suggested questions, and a chat input' },
+      { name: 'Daily food tracking', src: '/projects/diet-plan/food-log.webp', thumbnail: '/projects/diet-plan/food-log-thumb.webp', alt: 'Daily food log with Add Meal and AI analysis controls, calories, protein, carbohydrates, fats, and fiber' },
+      { name: 'Profile and dietary preferences', src: '/projects/diet-plan/preferences.webp', thumbnail: '/projects/diet-plan/preferences-thumb.webp', alt: 'Profile setup form with activity level and dietary preference checkboxes' },
+      { name: 'Sign in', src: '/projects/diet-plan/login.webp', thumbnail: '/projects/diet-plan/login-thumb.webp', alt: 'Sign-in screen with email and password fields beside a food photograph' },
+    ],
     note: 'This is an educational project. I don’t claim clinical validation or offer it as medical advice.',
     repo: 'https://github.com/Sakindu99/Diet-Plan-AI-Agent',
   },

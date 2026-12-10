@@ -238,6 +238,19 @@ details[open] summary svg { transform: rotate(45deg); }
 .automation-sketch p { position: absolute; bottom: -25px; font-size: .75rem; color: #704e56; letter-spacing: .04em; }
 
 /* Case-study dialogs */
+.diet-project-thumbnail { width: 100%; object-fit: contain; background: #f7f8fa; }
+.diet-gallery h3 { font-size: 1.5rem; }
+.diet-gallery > .illustration-caption { text-align: left; margin-bottom: 16px; }
+.diet-gallery-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; }
+.diet-gallery-grid button { text-align: left; border: 1px solid var(--rule); border-radius: 3px; overflow: hidden; background: var(--surface); color: var(--ink); }
+.diet-gallery-grid img { width: 100%; height: auto; aspect-ratio: 16/10; object-fit: contain; }
+.diet-gallery-grid span { display: block; padding: 10px; font-size: .8125rem; }
+.diet-viewer.case-dialog { width: min(1100px,calc(100% - 24px)); padding: 16px; }
+.diet-viewer-controls { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+.diet-viewer-controls button { font-size: .8125rem; padding: 8px; border: 1px solid var(--rule); border-radius: 3px; }
+.diet-viewer-image { position: relative; height: 65dvh; }
+.diet-viewer-image img { object-fit: contain; }
+.diet-viewer figcaption { text-align: center; margin-top: 12px; font-size: .875rem; }
 .case-dialog { margin: auto; width: min(760px,calc(100% - 40px)); max-height: min(88dvh,1000px); background: var(--paper); color: var(--ink); border: 1px solid var(--rule); padding: 0; border-radius: 5px; box-shadow: 0 35px 130px #0004; overscroll-behavior: contain; }
 .case-dialog::backdrop { background: #22251dcc; backdrop-filter: blur(5px); }
 .case-dialog-inner { padding: 46px; position: relative; }
