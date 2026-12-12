@@ -44,6 +44,7 @@ export interface Project {
   repo?: string;
   stack?: string[];
   galleryCaption?: string;
+  keepAbstractVisual?: boolean;
   screenshots?: { name: string; src: string; thumbnail: string; alt: string }[];
 }
 
@@ -69,13 +70,24 @@ export const projects: Project[] = [
   },
   {
     id: 'mas-automation', title: 'Automating Capacity Unlock Sheets.', eyebrow: 'MAS INTIMATES · PYTHON AUTOMATION',
+    keepAbstractVisual: true,
+    galleryCaption: 'Original automation screenshots shared with permission. Login usernames and passwords have been blacked out. Select an image to enlarge it.',
+    screenshots: [
+      { name: 'SMV Mapping Script — Setup', src: '/projects/mas/automation/smv-mapping-setup.webp', thumbnail: '/projects/mas/automation/smv-mapping-setup-thumb.webp', alt: 'Python SMV mapping setup and helper functions with login credentials redacted' },
+      { name: 'SMV Mapping Script — Processing', src: '/projects/mas/automation/smv-mapping-processing.webp', thumbnail: '/projects/mas/automation/smv-mapping-processing-thumb.webp', alt: 'Python code for matching variants and saving mapped SMV values' },
+      { name: 'SMV Mapping — Execution Log', src: '/projects/mas/automation/smv-execution-log.webp', thumbnail: '/projects/mas/automation/smv-execution-log-thumb.webp', alt: 'Command prompt showing the SMV mapping script processing spreadsheet rows' },
+      { name: 'Solution Availability Script — Setup', src: '/projects/mas/automation/solution-mapping-setup.webp', thumbnail: '/projects/mas/automation/solution-mapping-setup-thumb.webp', alt: 'Python solution availability mapping setup with login credentials redacted' },
+      { name: 'Solution Availability — Processing', src: '/projects/mas/automation/solution-mapping-processing.webp', thumbnail: '/projects/mas/automation/solution-mapping-processing-thumb.webp', alt: 'Python solution lookup and Excel mapping logic' },
+      { name: 'Solution Availability — Execution Log', src: '/projects/mas/automation/solution-execution-log.webp', thumbnail: '/projects/mas/automation/solution-execution-log-thumb.webp', alt: 'Command prompt output from the solution availability mapping script' },
+      { name: 'Excel Output', src: '/projects/mas/automation/excel-output.webp', thumbnail: '/projects/mas/automation/excel-output-thumb.webp', alt: 'Excel worksheet after script execution and cloud data extraction' },
+    ],
     description: 'During my MAS Intimates internship, I maintained and improved Python automation for Capacity Unlock Sheets, matching garment style codes with Standard Minute Values (SMVs).',
     categories: ['Enterprise', 'Data & BI'], status: 'Professional case study', tags: ['Python', 'Excel', 'Workflow automation'], featured: true, visual: 'automation',
     problem: 'Processing Capacity Unlock Sheets and mapping style codes to SMV values took repeated manual spreadsheet work.',
     approach: 'I maintained and enhanced an existing automation solution, improving Python scripts for data extraction, processing, and SMV matching. This helped reduce repetitive spreadsheet work for the Industrial Engineering team.',
     outcome: 'My internship report documents a reduction in manual report preparation from approximately 30 days to five working days for this workflow. I presented the automation at MAS Tech Wave and OPSCORE.',
     stack: ['Python', 'Pandas', 'Excel', 'Data Processing', 'Process Automation'],
-    note: 'These timings refer only to this workflow, not overall productivity. Internal datasets and screenshots are kept private.',
+    note: 'These timings refer only to this workflow, not overall productivity.',
   },
   {
     id: 'diet-plan', title: 'AI-assisted meal planning.', eyebrow: 'DIET PLAN AI AGENT · FULL STACK',

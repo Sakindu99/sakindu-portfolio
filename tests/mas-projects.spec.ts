@@ -16,12 +16,13 @@ test('four distinct MAS case studies remain readable in both themes', async ({ p
       await expect(dialog.getByRole('heading', { name: title, exact: true })).toBeVisible();
       expect(await dialog.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
       if (title.startsWith('Automating')) {
-        await expect(dialog.getByText('Conceptual illustration', { exact: true })).toBeVisible();
-        await expect(dialog.locator('img')).toHaveCount(0);
+        await expect(dialog.locator('.project-visual')).toBeVisible();
+
         await expect(dialog).toContainText('maintained and enhanced an existing');
         await expect(dialog).toContainText('30 days to five working days');
-      } else {
-        const count = title.includes('Request Management') ? 6 : 1;
+      }
+      {
+        const count = title.startsWith('Automating') ? 7 : title.includes('Request Management') ? 6 : 1;
         const thumbnails = dialog.locator('.diet-gallery-grid button');
         await expect(thumbnails).toHaveCount(count);
         for (const [index, thumbnail] of (await thumbnails.all()).entries()) {
