@@ -162,9 +162,9 @@ export const projects: Project[] = [
   },
   {
     id: 'mas-bi', title: 'Sample Room Production Tracking Dashboard', eyebrow: 'MAS INTIMATES · POWER BI',
-    galleryCaption: 'Original project screenshot shared with company permission. Sensitive identifiers have been redacted. Select the image to enlarge it.',
+    galleryCaption: 'Anonymized project screenshot shared with company permission. Names and identifying codes have been replaced with dummy text; the dashboard layout and colors are preserved. Select the image to enlarge it.',
     screenshots: [
-      { name: 'Sample Room Dashboard', src: '/projects/mas/sample-room/dashboard.webp', thumbnail: '/projects/mas/sample-room/dashboard-thumb.webp', alt: 'Sample Room Power BI dashboard with production status tables, filters and summary charts; sensitive identifiers redacted' },
+      { name: 'Sample Room Dashboard', src: '/projects/mas/sample-room/dashboard.webp', thumbnail: '/projects/mas/sample-room/dashboard-thumb.webp', alt: 'Sample Room Power BI dashboard with production status tables, filters and summary charts; names and identifying codes replaced with dummy text' },
     ],
     description: 'My main internship project: a Power BI dashboard for tracking sample production, reviewing progress, and identifying pending work without checking several Excel sheets.',
     categories: ['Enterprise', 'Data & BI'], status: 'Main internship project', tags: ['Power BI', 'Excel', 'Data Visualization'], featured: true, visual: 'folder',
