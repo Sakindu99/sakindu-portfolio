@@ -12,7 +12,7 @@ export function ProjectScreenshots({ images, caption }: { images: NonNullable<Pr
   const move = (step: number) => setIndex(value => (value + step + images.length) % images.length);
 
   return <section className="diet-gallery" aria-label="Project screenshots">
-    <h3>Screenshots</h3>
+    <h3>Project Gallery</h3>
     <p className="illustration-caption">{caption ?? 'Project demo screens with sample values. Select an image to enlarge it.'}</p>
     <div className="diet-gallery-grid">{images.map((image, i) => <button type="button" key={image.src} onClick={event => { opener.current = event.currentTarget; setIndex(i); viewer.current?.showModal(); }} aria-label={`Enlarge ${image.name}`}>
       <Image src={image.thumbnail} alt={image.alt} width={640} height={400} />
