@@ -9,6 +9,12 @@ import { ProjectVisual, SmallIcon } from './illustrations';
 const filters = ['Selected', 'All projects', 'Enterprise', 'AI & Research', 'Data & BI', 'Full Stack', 'IoT'] as const;
 type Filter = typeof filters[number];
 
+function ProjectCover({ project }: { project: Project }) {
+  const cover = project.screenshots?.find(image => image.cover) ?? project.screenshots?.[0];
+  if (!cover || project.keepAbstractVisual) return <ProjectVisual kind={project.visual}/>;
+  return <Image className="project-visual diet-project-thumbnail" src={cover.thumbnail} alt={cover.alt} width={640} height={400} />;
+}
+
 export function ProjectGallery() {
   const [filter, setFilter] = useState<Filter>('Selected');
   const [selected, setSelected] = useState<Project | null>(null);
@@ -31,7 +37,7 @@ export function ProjectGallery() {
     <div className="project-controls"><div className="filters" role="group" aria-label="Filter projects">{filters.map(item => <button type="button" key={item} aria-pressed={filter === item} onClick={() => setFilter(item)}>{item}</button>)}</div><p className="project-count" role="status" aria-live="polite">{visible.length} of {projects.length} projects</p></div>
     <div className="project-grid">
       {visible.map(project => <article key={project.id} className="project-card">
-        <button className="project-art-button" type="button" aria-label={`Explore ${project.eyebrow.split(' · ')[0]}`} onClick={e => { opener.current = e.currentTarget; setSelected(project); }} tabIndex={-1}>{project.screenshots && !project.keepAbstractVisual ? <Image className="project-visual diet-project-thumbnail" src={project.screenshots[0].thumbnail} alt={project.screenshots[0].alt} width={640} height={400} /> : <ProjectVisual kind={project.visual}/>}<span className="art-open"><SmallIcon name="plus"/></span></button>
+        <button className="project-art-button" type="button" aria-label={`Explore ${project.eyebrow.split(' · ')[0]}`} onClick={e => { opener.current = e.currentTarget; setSelected(project); }} tabIndex={-1}><ProjectCover project={project}/><span className="art-open"><SmallIcon name="plus"/></span></button>
         <div className="project-copy"><p className="eyebrow">{project.eyebrow}</p><h3>{project.title}</h3><p>{project.description}</p><ul className="tags" aria-label="Technologies">{project.tags.map(tag=><li key={tag}>{tag}</li>)}</ul><div className="project-card-bottom"><span>{project.status}</span><button className="text-link" type="button" aria-label={`Read case study: ${project.eyebrow.split(' · ')[0]}`} onClick={e => { opener.current = e.currentTarget; setSelected(project); }}>Case study <SmallIcon name="plus"/></button></div></div>
       </article>)}
     </div>

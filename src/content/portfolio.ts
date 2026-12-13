@@ -45,7 +45,7 @@ export interface Project {
   stack?: string[];
   galleryCaption?: string;
   keepAbstractVisual?: boolean;
-  screenshots?: { name: string; src: string; thumbnail: string; alt: string }[];
+  screenshots?: { name: string; src: string; thumbnail: string; alt: string; cover?: boolean }[];
 }
 
 export const projects: Project[] = [
@@ -182,7 +182,7 @@ export const projects: Project[] = [
       { name: 'Request List', src: '/projects/mas/folder-app/request-list.webp', thumbnail: '/projects/mas/folder-app/request-list-thumb.webp', alt: 'Folder request list with selectable records; sample customer names' },
       { name: 'Pending Requests', src: '/projects/mas/folder-app/pending-list.webp', thumbnail: '/projects/mas/folder-app/pending-list-thumb.webp', alt: 'Pending folder requests with record navigation; sample customer names and folder IDs' },
       { name: 'Completed Requests', src: '/projects/mas/folder-app/completed-list.webp', thumbnail: '/projects/mas/folder-app/completed-list-thumb.webp', alt: 'Completed folder records with detail navigation; sample customer names and folder IDs' },
-      { name: 'Navigation Screen', src: '/projects/mas/folder-app/navigation.webp', thumbnail: '/projects/mas/folder-app/navigation-thumb.webp', alt: 'Power Apps navigation with Folder Library, Folder Request, Request List, Pending List and Completed List buttons' },
+      { name: 'Navigation Screen', cover: true, src: '/projects/mas/folder-app/navigation.webp', thumbnail: '/projects/mas/folder-app/navigation-thumb.webp', alt: 'Power Apps navigation with Folder Library, Folder Request, Request List, Pending List and Completed List buttons' },
     ],
     description: 'A Power Apps application for submitting folder requests, searching records, and checking progress, with Power Automate email notifications for new requests.',
     categories: ['Enterprise'], status: 'Internship project', tags: ['Power Apps', 'Power Automate', 'Workflow Automation'], featured: false, visual: 'folder',
