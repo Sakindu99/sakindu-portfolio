@@ -175,13 +175,13 @@ export const projects: Project[] = [
   },
   {
     id: 'mas-folder-app', title: 'Folder Room Request Management App', eyebrow: 'MAS INTIMATES · MICROSOFT POWER APPS',
-    galleryCaption: 'Original application screens shared with company permission. Personal details and sensitive identifiers have been redacted. Select an image to enlarge it.',
+    galleryCaption: 'These app screens use sample names and folder IDs for privacy. Select an image to enlarge it.',
     screenshots: [
-      { name: 'Home and Search', src: '/projects/mas/folder-app/home.webp', thumbnail: '/projects/mas/folder-app/home-thumb.webp', alt: 'Folder library with machine type, finish, trim, cut width and folder type filters beside searchable records; identifying details redacted' },
+      { name: 'Home and Search', src: '/projects/mas/folder-app/home.webp', thumbnail: '/projects/mas/folder-app/home-thumb.webp', alt: 'Folder library with machine type, finish, trim, cut width and folder type filters beside searchable records; sample names and folder IDs' },
       { name: 'Folder Request Form', src: '/projects/mas/folder-app/request-form.webp', thumbnail: '/projects/mas/folder-app/request-form-thumb.webp', alt: 'Folder request form with style, machine, material and date fields and a Submit button' },
-      { name: 'Request List', src: '/projects/mas/folder-app/request-list.webp', thumbnail: '/projects/mas/folder-app/request-list-thumb.webp', alt: 'Folder request list with selectable records; customer names redacted' },
-      { name: 'Pending Requests', src: '/projects/mas/folder-app/pending-list.webp', thumbnail: '/projects/mas/folder-app/pending-list-thumb.webp', alt: 'Pending folder requests with record navigation; customer names and identifiers redacted' },
-      { name: 'Completed Requests', src: '/projects/mas/folder-app/completed-list.webp', thumbnail: '/projects/mas/folder-app/completed-list-thumb.webp', alt: 'Completed folder records with detail navigation; customer names and identifiers redacted' },
+      { name: 'Request List', src: '/projects/mas/folder-app/request-list.webp', thumbnail: '/projects/mas/folder-app/request-list-thumb.webp', alt: 'Folder request list with selectable records; sample customer names' },
+      { name: 'Pending Requests', src: '/projects/mas/folder-app/pending-list.webp', thumbnail: '/projects/mas/folder-app/pending-list-thumb.webp', alt: 'Pending folder requests with record navigation; sample customer names and folder IDs' },
+      { name: 'Completed Requests', src: '/projects/mas/folder-app/completed-list.webp', thumbnail: '/projects/mas/folder-app/completed-list-thumb.webp', alt: 'Completed folder records with detail navigation; sample customer names and folder IDs' },
       { name: 'Navigation Screen', src: '/projects/mas/folder-app/navigation.webp', thumbnail: '/projects/mas/folder-app/navigation-thumb.webp', alt: 'Power Apps navigation with Folder Library, Folder Request, Request List, Pending List and Completed List buttons' },
     ],
     description: 'A Power Apps application for submitting folder requests, searching records, and checking progress, with Power Automate email notifications for new requests.',
@@ -193,9 +193,9 @@ export const projects: Project[] = [
   },
   {
     id: 'mas-folder-inventory', title: 'Folder Room Inventory Dashboard', eyebrow: 'MAS INTIMATES · BUSINESS INTELLIGENCE',
-    galleryCaption: 'Original project screenshot shared with company permission. Internal codes and the financial total have been redacted. Select the image to enlarge it.',
+    galleryCaption: 'The material codes, part numbers and financial total shown here are examples. Select the image to enlarge it.',
     screenshots: [
-      { name: 'Folder Room Inventory Dashboard', src: '/projects/mas/folder-inventory/dashboard.webp', thumbnail: '/projects/mas/folder-inventory/dashboard-thumb.webp', alt: 'Power BI inventory dashboard with part names, stock and reorder levels, filters and a stock chart; internal codes and financial total redacted' },
+      { name: 'Folder Room Inventory Dashboard', src: '/projects/mas/folder-inventory/dashboard.webp', thumbnail: '/projects/mas/folder-inventory/dashboard-thumb.webp', alt: 'Power BI inventory dashboard with part names, stock and reorder levels, filters and a stock chart; sample codes and financial total' },
     ],
     description: 'A Power BI dashboard bringing together machine-related part details, stock levels, and reorder information for the Folder Room team.',
     categories: ['Enterprise', 'Data & BI'], status: 'Internship project', tags: ['Power BI', 'Data Modeling', 'Data Visualization'], featured: false, visual: 'warehouse',
