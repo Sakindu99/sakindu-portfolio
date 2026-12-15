@@ -89,12 +89,15 @@ test('all project filters and native dialog keyboard behavior', async ({ page })
   }
   await expect(page.locator('#research').getByRole('link',{name:'View TrustRAG on GitHub'})).toHaveAttribute('href','https://github.com/Sakindu99/TrustRAG');
   await page.getByRole('button',{name:'Full Stack',exact:true}).click();
-  await page.getByRole('button',{name:'Read case study: LUMINALEARN',exact:true}).click();
-  await expect(dialog.getByRole('heading',{name:'Tuition and institute management.'})).toBeVisible();
+  await page.getByRole('button',{name:'Read case study: LuminaLearn',exact:true}).click();
+  await expect(dialog.getByRole('heading',{name:'LuminaLearn',exact:true})).toBeVisible();
   await expect(dialog.locator('.tags li')).toHaveText(['MongoDB','Express.js','React','Node.js']);
   await expect(dialog.locator('.case-note')).toContainText('four-member Group F team');
   await expect(dialog.locator('.case-note')).toContainText('Online card checkout is simulated');
-  await expect(dialog.getByRole('link')).toHaveCount(0);
+  await expect(dialog.locator('.case-note')).toContainText('Thanuka Vishal as Lead Developer');
+  await expect(dialog.getByRole('link')).toHaveCount(1);
+  await expect(dialog.getByRole('link',{name:'Live Website'})).toHaveAttribute('href','https://luminalearn.edu.lk/');
+  await expect(dialog.getByRole('button',{name:/^Enlarge /})).toHaveCount(9);
   await page.keyboard.press('Escape');
   await expect(dialog).not.toBeVisible();
 });

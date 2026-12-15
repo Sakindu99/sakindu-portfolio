@@ -42,6 +42,7 @@ export interface Project {
   outcome: string;
   note?: string;
   repo?: string;
+  liveUrl?: string;
   stack?: string[];
   galleryCaption?: string;
   keepAbstractVisual?: boolean;
@@ -139,14 +140,27 @@ export const projects: Project[] = [
     repo: 'https://github.com/Sakindu99/Global-Air-Pollution-Prediction-Model',
   },
   {
-    id: 'luminalearn', title: 'Tuition and institute management.', eyebrow: 'LUMINALEARN · MERN FULL STACK',
-    description: 'LuminaLearn helps tuition institutes manage QR attendance, fee records, parent SMS alerts, and online learning using the MERN stack.',
-    categories: ['Full Stack'], status: 'Academic team project · Peradeniya', tags: ['MongoDB', 'Express.js', 'React', 'Node.js'], featured: false, visual: 'institute',
-    problem: 'Tuition institutes need to manage in-person classes alongside online learning, with separate access for administrators, teachers, counter staff, students, and parents.',
-    approach: 'I co-developed the platform using React, Tailwind CSS, Node.js, Express APIs, and MongoDB. It includes five role-based dashboards, QR attendance, digital student IDs, counter payment records, SMS notifications, live classrooms, quizzes, and learning materials.',
-    outcome: 'The application brings together institute administration, parent oversight, and student learning. It also includes progress tracking, early-warning indicators, and a Gemini-powered assistant.',
-    note: 'This was a four-member Group F team project for CSC3213: Project in Computer Science I at the University of Peradeniya. Online card checkout is simulated, with SMS OTP verification; it is not a production payment gateway. A live deployment is not yet confirmed.',
+    id: 'luminalearn', title: 'LuminaLearn', eyebrow: 'Full Stack Web Application / Education Technology',
+    description: 'LuminaLearn brings student registration, courses, attendance, payments, user accounts and analytics together for tuition centers and other educational institutions.',
+    categories: ['Full Stack'], status: 'Institute Management and Learning Platform', tags: ['MongoDB', 'Express.js', 'React', 'Node.js'], featured: false, visual: 'institute',
+    problem: 'When tuition centers keep attendance on paper and payments in separate spreadsheets, staff have to cross-check several records to see who enrolled, attended class or paid their fees.',
+    approach: 'Our team used React, Tailwind CSS, Node.js, Express and MongoDB to build dashboards for administrators, teachers, counter staff, students and parents. Administrators can assign students to courses, review bank slips, record counter payments and check settlement status. They can also look up attendance by date or scan a student’s QR card.',
+    outcome: 'The dashboard shows recent registrations, student and teacher counts, active courses, attendance and revenue. Staff can filter reports by instructor or class mode, manage user roles and access SMS settings. The public site describes class schedules, quizzes, learning materials and automated SMS alerts. Our university project also included live classrooms, progress tracking, early warnings and a Gemini-powered assistant.',
+    note: 'I co-developed LuminaLearn as part of the four-member Group F team for CSC3213, Project in Computer Science I, at the University of Peradeniya. The public site credits Thanuka Vishal as Lead Developer. Online card checkout is simulated in our university project and uses an SMS verification code.',
     repo: '',
+    liveUrl: 'https://luminalearn.edu.lk/',
+    galleryCaption: 'The first two images show the public site. The rest show the administrator’s view, with private details hidden. Select an image to enlarge it.',
+    screenshots: [
+      { name: 'LuminaLearn overview', cover: true, src: '/projects/luminalearn/hero.webp', thumbnail: '/projects/luminalearn/hero-thumb.webp', alt: 'Landing page with the institute management suite and a demo request button' },
+      { name: 'Platform features', src: '/projects/luminalearn/features.webp', thumbnail: '/projects/luminalearn/features-thumb.webp', alt: 'Public overview of courses, QR attendance, fees, analytics, role-based portals and SMS alerts' },
+      { name: 'Administrator dashboard', src: '/projects/luminalearn/admin-dashboard.webp', thumbnail: '/projects/luminalearn/admin-dashboard-thumb.webp', alt: 'Student, staff and course totals above registration trends and fee collection charts' },
+      { name: 'Course directory', src: '/projects/luminalearn/courses.webp', thumbnail: '/projects/luminalearn/courses-thumb.webp', alt: 'Course cards with instructor details hidden and filters for online and in-person classes' },
+      { name: 'Attendance and QR scanning', src: '/projects/luminalearn/attendance.webp', thumbnail: '/projects/luminalearn/attendance-thumb.webp', alt: 'Student search, live QR scanning, daily attendance logs and attendance history' },
+      { name: 'Course payments', src: '/projects/luminalearn/payments.webp', thumbnail: '/projects/luminalearn/payments-thumb.webp', alt: 'Payment history with settlement status, transaction filters and a counter payment option' },
+      { name: 'Institute analytics', src: '/projects/luminalearn/analytics.webp', thumbnail: '/projects/luminalearn/analytics-thumb.webp', alt: 'Instructor and class mode filters above lesson, attendance, teaching hours, enrollment and revenue indicators' },
+      { name: 'User roles and access', src: '/projects/luminalearn/user-management.webp', thumbnail: '/projects/luminalearn/user-management-thumb.webp', alt: 'Student and parent accounts with grade and role controls and identifying details hidden' },
+      { name: 'Enrollments and bank slips', src: '/projects/luminalearn/enrollments.webp', thumbnail: '/projects/luminalearn/enrollments-thumb.webp', alt: 'Course enrollments with student details hidden and tabs for reviewing bank deposit slips' },
+    ],
   },
   {
     id: 'healthcare-bi', title: 'Healthcare data warehouse and BI.', eyebrow: 'HEALTHCARE DATA WAREHOUSE · ACADEMIC BI',
