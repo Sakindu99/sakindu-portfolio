@@ -46,7 +46,21 @@ export interface Project {
   stack?: string[];
   galleryCaption?: string;
   keepAbstractVisual?: boolean;
-  screenshots?: { name: string; src: string; thumbnail: string; alt: string; cover?: boolean }[];
+  screenshots?: ProjectImage[];
+  walkthrough?: { title: string; body: string; images: ProjectImage[] }[];
+}
+
+export interface ProjectImage {
+  name: string;
+  src: string;
+  thumbnail: string;
+  alt: string;
+  cover?: boolean;
+}
+
+function healthcareImage(file: string, name: string, alt: string, cover = false): ProjectImage {
+  const src = `/projects/healthcare-dwbi/${file}`;
+  return { name, src, thumbnail: src, alt, cover };
 }
 
 export const projects: Project[] = [
@@ -163,13 +177,83 @@ export const projects: Project[] = [
     ],
   },
   {
-    id: 'healthcare-bi', title: 'Healthcare data warehouse and BI.', eyebrow: 'HEALTHCARE DATA WAREHOUSE · ACADEMIC BI',
-    description: 'An academic data warehouse covering appointments, patients, doctors, and billing, with dimensional modelling, ETL, and reports.',
-    categories: ['Data & BI'], status: 'Academic project', tags: ['SQL Server', 'SSIS', 'SSAS', 'Power BI'], featured: false, visual: 'warehouse',
-    problem: 'Appointment and billing records needed a consistent structure for analysis.',
-    approach: 'I designed facts and dimensions using a star schema, staging, lookups, and slowly changing dimensions, including Type 2. The project also covered ETL, cube/reporting concepts, and interactive Power BI analysis.',
-    outcome: 'The academic solution combines data preparation, a dimensional model, and BI reporting.',
-    note: 'This is an academic project, not a live clinical system. No patient data is displayed.',
+    id: 'healthcare-bi', title: 'Healthcare Data Warehouse & Business Intelligence', eyebrow: 'ACADEMIC PROJECT · DATA ENGINEERING & BI',
+    description: 'I built a SQL Server warehouse with SSIS and used SSAS and Power BI to explore appointments, billing and transaction processing times by procedure.',
+    categories: ['Data & BI'], status: 'IT3021 · Data Warehousing and Business Intelligence', featured: false, visual: 'warehouse',
+    tags: ['SQL Server', 'SSIS', 'SSAS', 'Power BI', 'ETL', 'Dimensional Modelling'],
+    problem: 'Which procedures accounted for the most processing hours? Did the pattern change by doctor or month? The appointment file alone couldn’t answer either question. The procedure, doctor and billing details were in separate files.',
+    approach: 'I worked on this in two connected university assignments. First I built the warehouse and its loading process. Then I created a cube, explored it in Excel and built four Power BI reports.',
+    walkthrough: [
+      {
+        title: 'Connecting five source files',
+        body: 'I matched the patient and doctor IDs in Appointment.csv to Patient.csv and Doctor.csv. Billing.csv supplied the financial records. The fifth file, MedicalProcedure.txt, used tabs instead of commas and linked each procedure to an appointment by ID.',
+        images: [
+          healthcareImage('01-architecture-data-to-insights.webp', 'From source files to the warehouse', 'Architecture diagram showing source records moving through staging, validation and transformation into the warehouse'),
+        ],
+      },
+      {
+        title: 'Designing the star schema',
+        body: 'I put FactAppointment at the center of the model. It holds the billing amount, creation and completion times, and processing hours. I kept AppointmentID to trace a record back to its source. Foreign keys link each fact to the surrogate primary keys in DimPatient, DimDoctor, DimProcedure and DimDate. That lets one query group the same measures by specialty, procedure or month.',
+        images: [
+          healthcareImage('02-healthcare-star-schema.webp', 'SQL Server star schema', 'FactAppointment linked to the patient, doctor, procedure and date dimensions by four foreign keys'),
+        ],
+      },
+      {
+        title: 'Staging and loading with SSIS',
+        body: 'In Healthcare_Staging.dtsx, I used Flat File Sources to load the five files into staging tables. I checked for missing values and NULLs in SQL, removed duplicates and checked the table relationships. In Healthcare_DW.dtsx, I mapped the staged columns to warehouse tables using OLE DB sources and destinations.',
+        images: [
+          healthcareImage('04-ssis-staging-workflow.webp', 'Five staging tasks in SSIS', 'Control flow loading doctors, billing, appointments, procedures and patients in sequence'),
+        ],
+      },
+      {
+        title: 'Keeping patient history',
+        body: 'If a patient’s email changes, an older appointment should still point to the version on file at the time. I used the SSIS Slowly Changing Dimension transformation for Type 2 history in DimPatient. StartDate and EndDate mark when each version applied, and IsCurrent identifies the latest one.',
+        images: [
+          healthcareImage('03-patient-scd-type2-flow.webp', 'Patient history in SSIS', 'Slowly Changing Dimension transformation with update and insert paths for patient versions'),
+        ],
+      },
+      {
+        title: 'Measuring transaction time',
+        body: 'A completion time can arrive after the appointment row has been loaded. My AccumulatingFactTable package read the TxnCompletionUpdates CSV, converted the timestamps and used a Lookup to find the existing fact. A Derived Column calculated the hour difference with DATEDIFF, and an OLE DB Command updated the row. This let me compare processing hours without counting the same appointment twice.',
+        images: [
+          healthcareImage('05-accumulating-fact-update.webp', 'Updating an appointment on completion', 'Flat File Source, Data Conversion, Lookup, Derived Column and OLE DB Command in the update flow'),
+        ],
+      },
+      {
+        title: 'Building the SSAS cube',
+        body: 'I connected SQL Server Analysis Services to the warehouse in Data Source Designer. I defined the fact and dimension relationships in a Data Source View, then used the cube wizard to select the measures and dimensions. Excel could now query the cube directly through PivotTables.',
+        images: [
+          healthcareImage('06-ssas-cube-model.webp', 'SSAS Data Source View', 'Cube source diagram with transaction timestamps and processing hours in the appointment fact table'),
+        ],
+      },
+      {
+        title: 'Exploring the cube in Excel',
+        body: 'I rolled monthly processing hours up to quarters and years, then drilled down to see which days contributed to a total. To isolate one procedure, I sliced the cube by procedure name. I diced it further by combining that filter with year and doctor specialization. Pivoting the view put specialties side by side, with a row for each year.',
+        images: [
+          healthcareImage('07-olap-rollup.webp', 'Quarterly processing hours', 'Excel PivotTable and chart comparing transaction hours by specialty for the first quarter of 2020'),
+          healthcareImage('08-olap-drilldown.webp', 'From quarter to day', 'Excel PivotTable expanded from year and quarter to month and day of the week by specialty'),
+        ],
+      },
+      {
+        title: 'Comparing doctors and procedures in Power BI',
+        body: 'My first report put doctors in rows and months in columns so I could compare counts across periods. In the second, I plotted total transaction processing hours by procedure. Slicers for doctor name and specialization let me check whether the same procedures still accounted for the most hours within a smaller group.',
+        images: [
+          healthcareImage('09-powerbi-doctor-month-matrix.webp', 'Doctor and month matrix', 'Power BI matrix with doctors down the rows, months across the columns and totals for each'),
+          healthcareImage('10-powerbi-procedure-time-slicers.webp', 'Processing hours by procedure', 'Bar chart of total transaction hours by procedure with slicers for doctor name and specialization', true),
+        ],
+      },
+      {
+        title: 'Drill-down and drill-through',
+        body: 'In the third report, I could drill down from a procedure’s Amount Count to see the breakdown by doctor specialization in the same visual. The fourth report used a monthly bar chart and a weekday pie chart. Right-clicking a data point and choosing drill-through opened a separate detail page with the selection applied. For example, the February view breaks down counts by doctor, weekday and specialty.',
+        images: [
+          healthcareImage('11-powerbi-procedure-drilldown.webp', 'Drilling down by procedure', 'Power BI chart of the Amount Count measure by procedure before expanding to doctor specialization'),
+          healthcareImage('12-powerbi-appointment-drillthrough.webp', 'Monthly and weekday summaries', 'Monthly appointment counts in a bar chart and the Amount Count measure by weekday in a pie chart'),
+          healthcareImage('13-powerbi-drillthrough-detail.webp', 'February drill-through detail', 'Three detail matrices for February showing counts by doctor, weekday and specialization'),
+        ],
+      },
+    ],
+    outcome: 'The most useful design decision was keeping both timestamps on the appointment fact. I could compare the number of appointments with the hours their transactions took to process, using the same doctor, date and procedure filters.',
+    note: 'I used a healthcare-style dataset for coursework. For a larger, regularly updated dataset, I’d automate more validation checks and add monitoring for incremental loads.',
   },
   {
     id: 'motor', title: 'Sensor-based motor monitoring.', eyebrow: 'SMART MOTOR MONITORING · IOT',
