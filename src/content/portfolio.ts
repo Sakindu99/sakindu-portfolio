@@ -442,5 +442,5 @@ export const interests = [
   { title: 'Cricket', description: 'I follow Virat Kohli and RCB, and enjoy thinking about IPL team strategy.', icon: 'cricket' },
   { title: 'Formula 1 & cars', description: 'I follow Formula 1, enjoy the Silverstone and Barcelona race weekends, and like learning about the engineering behind the cars. I’m also into BMWs and sporty cars.', icon: 'racing' },
   { title: 'Gaming & Marvel', description: 'I enjoy Marvel, gaming, and keeping up with new PC technology.', icon: 'gaming' },
-  { title: 'Personal projects', description: 'I try out new software tools and use small projects to learn how they work.', icon: 'spark' },
+  { title: 'Personal projects', description: 'When I’m curious about a new tool, I build something small with it to see how it works.', icon: 'spark' },
 ];
