@@ -440,7 +440,7 @@ export const milestones = [
 
 export const interests = [
   { title: 'Cricket', description: 'I follow Virat Kohli and RCB. Part of the fun of watching the IPL is seeing how teams change their plans as a match unfolds.', icon: 'cricket' },
-  { title: 'Formula 1 & cars', description: 'I follow Formula 1, enjoy the Silverstone and Barcelona race weekends, and like learning about the engineering behind the cars. I’m also into BMWs and sporty cars.', icon: 'racing' },
+  { title: 'Formula 1 & cars', description: 'I look forward to the F1 weekends at Silverstone and Barcelona. I enjoy learning how the cars work, and I have a soft spot for sporty BMWs.', icon: 'racing' },
   { title: 'Gaming & Marvel', description: 'I enjoy Marvel, gaming, and keeping up with new PC technology.', icon: 'gaming' },
   { title: 'Personal projects', description: 'When I’m curious about a new tool, I build something small with it to see how it works.', icon: 'spark' },
 ];
